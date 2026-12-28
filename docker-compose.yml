@@ -1,0 +1,29 @@
+version: '3.9'
+services:
+  mongodb:
+    image: mongo:7
+    container_name: sernite_mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - sernite_mongo_data:/data/db
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: sernite_api
+    restart: unless-stopped
+    depends_on:
+      - mongodb
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: 5000
+      MONGODB_URI: mongodb://mongodb:27017/sernite_db
+      JWT_SECRET: sernite_local_docker_secret_change_in_prod
+      CLIENT_ORIGIN: http://localhost:5173
+
+volumes:
+  sernite_mongo_data:
