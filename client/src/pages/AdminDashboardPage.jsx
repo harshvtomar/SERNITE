@@ -43,7 +43,7 @@ export default function AdminDashboardPage() {
       const [statsRes, blogsRes, projRes, testRes, jobsRes, usersRes] = await Promise.all([
         api.getAdminStats(),
         api.getAdminBlogs(),
-        api.getProjects(),
+        api.getAdminProjects(),
         api.getAdminTestimonials(),
         api.getAdminJobs(),
         api.getAdminUsers(),
@@ -123,6 +123,28 @@ export default function AdminDashboardPage() {
     try {
       await api.deleteProject(id);
       flash('success', 'Project deleted.');
+      loadAll();
+    } catch (err) {
+      flash('error', err.message);
+    }
+  };
+
+  const toggleProjectVisibility = async (proj) => {
+    try {
+      const nextPublished = proj.published === false;
+      await api.updateProject(proj._id, { published: nextPublished });
+      flash('success', `Project ${nextPublished ? 'published' : 'hidden from public pages'}.`);
+      loadAll();
+    } catch (err) {
+      flash('error', err.message);
+    }
+  };
+
+  const toggleTestimonialVisibility = async (t) => {
+    try {
+      const nextApproved = !t.approved;
+      await api.updateTestimonial(t._id, { approved: nextApproved });
+      flash('success', `Testimonial ${nextApproved ? 'approved for public display' : 'hidden from public pages'}.`);
       loadAll();
     } catch (err) {
       flash('error', err.message);
@@ -497,7 +519,17 @@ export default function AdminDashboardPage() {
                           <tr key={p._id}>
                             <td><strong>{p.title}</strong><div style={{ fontSize: '0.78rem', color: '#64748b' }}>{p.client} · {p.industry}</div></td>
                             <td><span className="badge">{p.category}</span></td>
-                            <td>{p.isCaseStudy ? 'Case Study' : 'Portfolio'}</td>
+                            <td>
+                              <div>{p.isCaseStudy ? 'Case Study' : 'Portfolio'}</div>
+                              <button
+                                type="button"
+                                className="btn btn-outline btn-sm"
+                                style={{ marginTop: '0.25rem', fontSize: '0.72rem', padding: '0.2rem 0.5rem' }}
+                                onClick={() => toggleProjectVisibility(p)}
+                              >
+                                {p.published === false ? 'Hidden · Publish' : 'Published · Hide'}
+                              </button>
+                            </td>
                             <td style={{ whiteSpace: 'nowrap' }}>
                               <button type="button" className="btn btn-outline btn-sm" style={{ marginRight: '0.35rem' }} onClick={() => setProjForm({ id: p._id, title: p.title, category: p.category, client: p.client || '', industry: p.industry || '', summary: p.summary, technologies: (p.technologies || []).join(', '), challenge: p.challenge || '', solution: p.solution || '', isCaseStudy: !!p.isCaseStudy, featured: !!p.featured })}><Edit3 size={14} /></button>
                               <button type="button" className="btn btn-danger btn-sm" onClick={() => removeProject(p._id)}><Trash2 size={14} /></button>
@@ -551,7 +583,17 @@ export default function AdminDashboardPage() {
                         {testimonials.map((t) => (
                           <tr key={t._id}>
                             <td><strong>{t.clientName}</strong><div style={{ fontSize: '0.78rem', color: '#64748b' }}>{t.role}, {t.company}</div></td>
-                            <td style={{ fontSize: '0.86rem' }}>{t.quote}</td>
+                            <td style={{ fontSize: '0.86rem' }}>
+                              <div>{t.quote}</div>
+                              <button
+                                type="button"
+                                className="btn btn-outline btn-sm"
+                                style={{ marginTop: '0.4rem', fontSize: '0.72rem', padding: '0.2rem 0.5rem' }}
+                                onClick={() => toggleTestimonialVisibility(t)}
+                              >
+                                {t.approved ? 'Public · Hide' : 'Hidden · Approve'}
+                              </button>
+                            </td>
                             <td style={{ whiteSpace: 'nowrap' }}>
                               <button type="button" className="btn btn-outline btn-sm" style={{ marginRight: '0.35rem' }} onClick={() => setTestForm({ id: t._id, clientName: t.clientName, role: t.role, company: t.company, serviceUsed: t.serviceUsed || '', rating: t.rating || 5, quote: t.quote })}><Edit3 size={14} /></button>
                               <button type="button" className="btn btn-danger btn-sm" onClick={() => removeTestimonial(t._id)}><Trash2 size={14} /></button>

@@ -4,7 +4,7 @@ import {
   ArrowRight, CheckCircle2, ShieldCheck, Zap, Users, Award, Star, Calendar,
 } from 'lucide-react';
 import { SERVICES } from '../data/servicesData';
-import { INDUSTRIES } from '../data/companyData';
+import { INDUSTRIES, SYNTHETIC_CLIENT_NAMES, isIllustrativeProject } from '../data/companyData';
 import ServiceIcon from '../components/ServiceIcon';
 import { api } from '../services/api';
 
@@ -33,8 +33,8 @@ const DEV_PROCESS = [
   { num: '03', stage: 'UI/UX Design', desc: 'Create accessible wireframes, prototypes, and tokenized design systems.' },
   { num: '04', stage: 'Development', desc: 'Ship modular frontend and backend features in agile two-week sprints.' },
   { num: '05', stage: 'Testing', desc: 'Run automated API/unit tests, security audits, and responsive QA.' },
-  { num: '06', stage: 'Deployment', desc: 'Launch with CI/CD pipelines, HTTPS, monitoring, and zero-downtime cutover.' },
-  { num: '07', stage: 'Maintenance', desc: 'Provide SLA monitoring, security updates, and iterative roadmap delivery.' },
+  { num: '06', stage: 'Deployment', desc: 'Launch with CI/CD pipelines, HTTPS, monitoring, and controlled rollouts.' },
+  { num: '07', stage: 'Maintenance', desc: 'Provide ongoing monitoring, security updates, and iterative roadmap delivery.' },
 ];
 
 export default function HomePage() {
@@ -49,7 +49,12 @@ export default function HomePage() {
       api.getBlogs('?limit=3'),
     ]).then(([projRes, testRes, blogRes]) => {
       if (projRes.status === 'fulfilled') setFeaturedProjects((projRes.value.projects || []).slice(0, 3));
-      if (testRes.status === 'fulfilled') setTestimonials((testRes.value.testimonials || []).slice(0, 3));
+      if (testRes.status === 'fulfilled') {
+        const authentic = (testRes.value.testimonials || []).filter(
+          (t) => t.approved !== false && !SYNTHETIC_CLIENT_NAMES.has(t.company)
+        );
+        setTestimonials(authentic.slice(0, 3));
+      }
       if (blogRes.status === 'fulfilled') setLatestBlogs((blogRes.value.blogs || []).slice(0, 3));
     });
   }, []);
@@ -65,7 +70,7 @@ export default function HomePage() {
             </div>
             <h1>Engineering Resilient Digital Products for Ambitious Businesses</h1>
             <p className="hero-desc">
-              From full-stack web platforms and native mobile apps to cloud modernization, enterprise AI, and custom CRM/ERP systems—SERNITE turns complex technology roadmaps into dependable production software.
+              From full-stack web platforms and native mobile apps to cloud modernization, practical AI, and custom CRM/ERP systems—SERNITE turns complex technology roadmaps into dependable production software.
             </p>
             <div className="hero-ctas">
               <Link to="/request-quote" className="btn btn-primary">
@@ -86,14 +91,14 @@ export default function HomePage() {
               </div>
               <div>
                 <div className="hero-metric-val">End-to-End</div>
-                <div className="hero-metric-label">Discovery to SLA Support</div>
+                <div className="hero-metric-label">Discovery to Maintenance</div>
               </div>
             </div>
           </div>
 
           <div className="hero-panel">
             <h2 style={{ color: '#fff', marginBottom: '1rem', fontSize: '1.2rem' }}>
-              Why Engineering Leaders Choose SERNITE
+              How SERNITE Engineers Dependable Software
             </h2>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.9rem', color: '#e2e8f0', fontSize: '0.94rem' }}>
               <li style={{ display: 'flex', gap: '0.65rem' }}>
@@ -102,7 +107,7 @@ export default function HomePage() {
               </li>
               <li style={{ display: 'flex', gap: '0.65rem' }}>
                 <CheckCircle2 size={18} color="#14b8a6" style={{ flexShrink: 0, marginTop: '3px' }} />
-                <span><strong>Security & Compliance First:</strong> JWT/RBAC controls, hashed credentials, validated APIs, and rate-limited endpoints.</span>
+                <span><strong>Security-First Engineering:</strong> JWT/RBAC controls, hashed credentials, validated APIs, and rate-limited endpoints.</span>
               </li>
               <li style={{ display: 'flex', gap: '0.65rem' }}>
                 <CheckCircle2 size={18} color="#14b8a6" style={{ flexShrink: 0, marginTop: '3px' }} />
@@ -124,14 +129,14 @@ export default function HomePage() {
             <div className="eyebrow">Who We Are</div>
             <h2 className="section-title">A Full-Lifecycle Technology Partner Built for Long-Term Velocity</h2>
             <p style={{ marginBottom: '1rem' }}>
-              SERNITE partners with startups, mid-market organizations, and enterprises to architect, build, and modernize mission-critical software. Rather than delivering disconnected prototypes, we build maintainable systems backed by clean APIs, resilient databases, and accessible interfaces.
+              SERNITE partners with startups and growing businesses to architect, build, and modernize mission-critical software. Rather than delivering disconnected prototypes, we build maintainable systems backed by clean APIs, resilient databases, and accessible interfaces.
             </p>
             <p style={{ marginBottom: '1.5rem', color: 'var(--slate-600)' }}>
-              Whether you need a customer-facing web platform, an offline-capable mobile app, a cloud migration, or a custom ERP replacing manual spreadsheets, our cross-functional squads deliver dependable business outcomes.
+              Whether you need a customer-facing web platform, an offline-capable mobile app, a cloud migration, or a custom ERP replacing manual spreadsheets, our cross-functional practices deliver dependable software.
             </p>
             <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
               <Link to="/about" className="btn btn-navy">More About SERNITE</Link>
-              <Link to="/team" className="btn btn-outline">Meet Our Team</Link>
+              <Link to="/team" className="btn btn-outline">Engineering Practices</Link>
             </div>
           </div>
 
@@ -149,7 +154,7 @@ export default function HomePage() {
             <div className="card">
               <div className="card-icon"><Users size={22} /></div>
               <h3 className="card-title">Transparent Communication</h3>
-              <p className="card-text" style={{ marginBottom: 0 }}>Direct collaboration with senior architects, product designers, and delivery leads.</p>
+              <p className="card-text" style={{ marginBottom: 0 }}>Direct collaboration with engineers and designers without layers of handoff friction.</p>
             </div>
             <div className="card">
               <div className="card-icon"><Award size={22} /></div>
@@ -167,7 +172,7 @@ export default function HomePage() {
             <div className="eyebrow">Our Services</div>
             <h2 className="section-title">Ten Specialized Technology Practices</h2>
             <p className="section-subtitle">
-              Select any capability below to explore deliverables, tech stacks, engineering workflows, and related case studies.
+              Select any capability below to explore deliverables, tech stacks, engineering workflows, and related reference architectures.
             </p>
           </div>
           <div className="grid grid-3">
@@ -197,7 +202,7 @@ export default function HomePage() {
             <div className="eyebrow">Technology Stack</div>
             <h2 className="section-title">Modern Stack, Organized by Layer</h2>
             <p className="section-subtitle">
-              Battle-tested open-source frameworks and cloud tooling selected for long-term reliability and team maintainability.
+              Proven open-source frameworks and cloud tooling selected for long-term reliability and team maintainability.
             </p>
           </div>
           <div className="grid grid-4">
@@ -237,13 +242,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Featured Projects */}
+      {/* Featured Demonstration Projects */}
       <section className="section">
         <div className="container">
           <div className="section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', maxWidth: 'none', flexWrap: 'wrap', gap: '1rem' }}>
             <div>
-              <div className="eyebrow">Featured Work</div>
-              <h2 className="section-title" style={{ marginBottom: 0 }}>Projects & Case Studies</h2>
+              <div className="eyebrow">Demonstration Portfolio</div>
+              <h2 className="section-title" style={{ marginBottom: 0 }}>Reference Projects & Case Studies</h2>
             </div>
             <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
               <Link to="/portfolio" className="btn btn-outline btn-sm">Our Portfolio</Link>
@@ -252,26 +257,31 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-3">
-            {featuredProjects.map((proj) => (
-              <div className="card card-hover" key={proj._id}>
-                <div className="visual-banner">
-                  <span className="badge" style={{ background: 'rgba(255,255,255,0.18)', color: '#fff', alignSelf: 'flex-start' }}>
-                    {proj.category}
-                  </span>
-                  <div style={{ fontWeight: 700, fontSize: '1.05rem' }}>{proj.client}</div>
+            {featuredProjects.map((proj) => {
+              const illustrative = isIllustrativeProject(proj);
+              return (
+                <div className="card card-hover" key={proj._id}>
+                  <div className="visual-banner">
+                    <span className="badge" style={{ background: 'rgba(255,255,255,0.18)', color: '#fff', alignSelf: 'flex-start' }}>
+                      {proj.category}
+                    </span>
+                    <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>
+                      {illustrative ? 'Illustrative Project — Demonstration Portfolio' : proj.client}
+                    </div>
+                  </div>
+                  <h3 className="card-title">{proj.title}</h3>
+                  <p className="card-text">{proj.summary}</p>
+                  <div className="pill-list" style={{ marginBottom: '1rem' }}>
+                    {(proj.technologies || []).slice(0, 3).map((t) => (
+                      <span className="tech-pill" key={t}>{t}</span>
+                    ))}
+                  </div>
+                  <Link to={`/case-studies/${proj.slug}`} className="card-link">
+                    Read Case Study <ArrowRight size={15} />
+                  </Link>
                 </div>
-                <h3 className="card-title">{proj.title}</h3>
-                <p className="card-text">{proj.summary}</p>
-                <div className="pill-list" style={{ marginBottom: '1rem' }}>
-                  {(proj.technologies || []).slice(0, 3).map((t) => (
-                    <span className="tech-pill" key={t}>{t}</span>
-                  ))}
-                </div>
-                <Link to="/case-studies" className="card-link">
-                  Read Case Study <ArrowRight size={15} />
-                </Link>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -298,13 +308,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Client Testimonials */}
+      {/* Verified Client Testimonials (renders only when authentic approved records exist) */}
       {testimonials.length > 0 && (
         <section className="section section-dark">
           <div className="container">
             <div className="section-header centered">
-              <div className="eyebrow">Client Voices</div>
-              <h2 className="section-title">Trusted by Engineering & Business Leaders</h2>
+              <div className="eyebrow">Client Feedback</div>
+              <h2 className="section-title">Verified Engagement Reviews</h2>
             </div>
             <div className="grid grid-3">
               {testimonials.map((t) => (
@@ -330,7 +340,7 @@ export default function HomePage() {
             </div>
             <div style={{ textAlign: 'center', marginTop: '2rem' }}>
               <Link to="/testimonials" className="btn btn-outline-light btn-sm">
-                Read All Client Testimonials <ArrowRight size={15} />
+                Read All Testimonials <ArrowRight size={15} />
               </Link>
             </div>
           </div>
@@ -376,7 +386,7 @@ export default function HomePage() {
             <div>
               <h2>Ready to Build Something Dependable?</h2>
               <p>
-                Tell us about your project goals, timeline, or technical challenge. Our solutions architects will respond within one business day.
+                Tell us about your project goals, timeline, or technical challenge. Our engineering team will review your submission and respond within one business day.
               </p>
             </div>
             <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>

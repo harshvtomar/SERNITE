@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || '/api').replace(/\/+$/, '');
 
 export function getToken(type = 'user') {
   return localStorage.getItem(type === 'admin' ? 'sernite_admin_token' : 'sernite_user_token');
@@ -23,7 +23,15 @@ export async function apiRequest(endpoint, options = {}) {
     config.body = isFormData ? body : JSON.stringify(body);
   }
 
-  const response = await fetch(`${API_BASE}${endpoint}`, config);
+  let response;
+  try {
+    response = await fetch(`${API_BASE}${endpoint}`, config);
+  } catch (_networkErr) {
+    const err = new Error('Unable to reach the server. Please check your connection or try again in a few seconds.');
+    err.status = 0;
+    throw err;
+  }
+
   const data = await response.json().catch(() => ({
     success: false,
     message: 'Unable to parse server response.',
@@ -85,6 +93,7 @@ export const api = {
 
   // Projects & Case Studies
   getProjects: (params = '') => apiRequest(`/projects${params}`),
+  getAdminProjects: () => apiRequest('/projects/admin/all', { tokenType: 'admin' }),
   getProjectBySlug: (slug) => apiRequest(`/projects/${slug}`),
   createProject: (payload) => apiRequest('/projects', { method: 'POST', body: payload, tokenType: 'admin' }),
   updateProject: (id, payload) => apiRequest(`/projects/${id}`, { method: 'PUT', body: payload, tokenType: 'admin' }),

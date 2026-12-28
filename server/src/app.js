@@ -17,6 +17,9 @@ const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
 
+// Respect X-Forwarded-For behind Render / reverse proxies so per-IP rate limiting is accurate
+app.set('trust proxy', 1);
+
 const allowedOrigins = process.env.CLIENT_ORIGIN
   ? process.env.CLIENT_ORIGIN.split(',').map((o) => o.trim()).filter(Boolean)
   : true;

@@ -17,6 +17,14 @@
   <url><loc>https://sernite-sooty.vercel.app/services/crm-erp-development</loc><priority>0.85</priority></url>
   <url><loc>https://sernite-sooty.vercel.app/portfolio</loc><priority>0.85</priority></url>
   <url><loc>https://sernite-sooty.vercel.app/case-studies</loc><priority>0.85</priority></url>
+  <url><loc>https://sernite-sooty.vercel.app/case-studies/finpulse-treasury-analytics</loc><priority>0.8</priority></url>
+  <url><loc>https://sernite-sooty.vercel.app/case-studies/medsync-telehealth-mobile-suite</loc><priority>0.8</priority></url>
+  <url><loc>https://sernite-sooty.vercel.app/case-studies/novacloud-infrastructure-migration</loc><priority>0.8</priority></url>
+  <url><loc>https://sernite-sooty.vercel.app/case-studies/omnicart-headless-ecommerce</loc><priority>0.8</priority></url>
+  <url><loc>https://sernite-sooty.vercel.app/case-studies/aetherai-predictive-maintenance-copilot</loc><priority>0.8</priority></url>
+  <url><loc>https://sernite-sooty.vercel.app/case-studies/coreflow-enterprise-crm-erp</loc><priority>0.8</priority></url>
+  <url><loc>https://sernite-sooty.vercel.app/case-studies/lumina-design-system-ux</loc><priority>0.75</priority></url>
+  <url><loc>https://sernite-sooty.vercel.app/case-studies/routepulse-android-fleet-app</loc><priority>0.75</priority></url>
   <url><loc>https://sernite-sooty.vercel.app/projects</loc><priority>0.8</priority></url>
   <url><loc>https://sernite-sooty.vercel.app/team</loc><priority>0.7</priority></url>
   <url><loc>https://sernite-sooty.vercel.app/careers</loc><priority>0.8</priority></url>

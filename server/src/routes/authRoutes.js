@@ -16,6 +16,8 @@ const authLimiter = createRateLimiter({
   message: 'Too many authentication attempts. Please try again later.',
 });
 
+const VALID_GOOGLE_ISSUERS = new Set(['accounts.google.com', 'https://accounts.google.com']);
+
 // POST /api/auth/register
 router.post(
   '/register',
@@ -42,7 +44,15 @@ router.post(
         return res.status(409).json({ success: false, message: 'An account with this email already exists.' });
       }
 
-      const user = await User.create({ name, email, password, phone, company });
+      // Explicitly enforce role='client' so client-supplied role values cannot escalate privileges
+      const user = await User.create({
+        name,
+        email: email.toLowerCase(),
+        password,
+        phone,
+        company,
+        role: 'client',
+      });
       const token = signToken({ id: user._id, role: user.role, accountType: 'user' });
 
       res.status(201).json({
@@ -111,7 +121,6 @@ router.post(
   }
 );
 
-
 // POST /api/auth/google - Authenticate or register using Google Identity Services ID token
 router.post(
   '/google',
@@ -120,7 +129,7 @@ router.post(
   handleValidation,
   async (req, res, next) => {
     try {
-      const clientId = process.env.GOOGLE_CLIENT_ID;
+      const clientId = (process.env.GOOGLE_CLIENT_ID || '').trim();
       if (!clientId) {
         return res.status(503).json({
           success: false,
@@ -143,7 +152,22 @@ router.post(
         });
       }
 
-      if (!payload || !payload.email || !payload.email_verified) {
+      // Explicitly validate audience, issuer, subject, expiration, and verified email
+      const nowSec = Math.floor(Date.now() / 1000);
+      if (
+        !payload ||
+        !payload.sub ||
+        payload.aud !== clientId ||
+        !VALID_GOOGLE_ISSUERS.has(payload.iss) ||
+        (typeof payload.exp === 'number' && payload.exp <= nowSec)
+      ) {
+        return res.status(401).json({
+          success: false,
+          message: 'Google token failed issuer, audience, or expiration checks.',
+        });
+      }
+
+      if (!payload.email || payload.email_verified !== true) {
         return res.status(401).json({
           success: false,
           message: 'Google account email must be verified.',
@@ -157,6 +181,13 @@ router.post(
         if (!user.isActive) {
           return res.status(403).json({ success: false, message: 'This account has been deactivated.' });
         }
+        // Prevent hijacking if account is already linked to a different Google subject
+        if (user.googleId && user.googleId !== payload.sub) {
+          return res.status(409).json({
+            success: false,
+            message: 'This email is already linked to a different Google account.',
+          });
+        }
         if (!user.googleId) user.googleId = payload.sub;
         if (!user.avatar && payload.picture) user.avatar = payload.picture;
         user.lastLogin = new Date();
@@ -168,6 +199,7 @@ router.post(
           authProvider: 'google',
           googleId: payload.sub,
           avatar: payload.picture || '',
+          role: 'client',
           lastLogin: new Date(),
         });
       }

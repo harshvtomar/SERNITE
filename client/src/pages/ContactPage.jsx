@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, Clock, CheckCircle2, AlertCircle, Send } from 'lucide-react';
+import { Mail, MapPin, Clock, CheckCircle2, AlertCircle, Send } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
+
+const PHONE_REGEX = /^[+\d\s().-]{7,25}$/;
 
 export default function ContactPage() {
   const { user } = useAuth();
@@ -14,6 +16,7 @@ export default function ContactPage() {
     company: user?.company || '',
     subject: '',
     message: '',
+    _hp: '',
   });
   const [status, setStatus] = useState({ loading: false, success: '', error: '' });
 
@@ -35,11 +38,16 @@ export default function ContactPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (status.loading) return;
+
     if (form.name.trim().length < 2) {
-      return setStatus({ loading: false, success: '', error: 'Please enter your full name.' });
+      return setStatus({ loading: false, success: '', error: 'Please enter your full name (at least 2 characters).' });
     }
-    if (!/^\S+@\S+\.\S+$/.test(form.email)) {
+    if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) {
       return setStatus({ loading: false, success: '', error: 'Please enter a valid email address.' });
+    }
+    if (form.phone.trim() && !PHONE_REGEX.test(form.phone.trim())) {
+      return setStatus({ loading: false, success: '', error: 'Please enter a valid phone number (7–25 characters).' });
     }
     if (form.subject.trim().length < 3) {
       return setStatus({ loading: false, success: '', error: 'Please enter a clear subject (at least 3 characters).' });
@@ -51,8 +59,23 @@ export default function ContactPage() {
     setStatus({ loading: true, success: '', error: '' });
     try {
       const res = await api.submitContact(form);
-      setStatus({ loading: false, success: res.message, error: '' });
-      setForm({ name: user?.name || '', email: user?.email || '', phone: user?.phone || '', company: user?.company || '', subject: '', message: '' });
+      if (!res?.success || !res?.contact?._id) {
+        throw new Error('The server did not confirm that your message was saved. Please try again.');
+      }
+      setStatus({
+        loading: false,
+        success: res.message || 'Your message has been saved to our system.',
+        error: '',
+      });
+      setForm({
+        name: user?.name || '',
+        email: user?.email || '',
+        phone: user?.phone || '',
+        company: user?.company || '',
+        subject: '',
+        message: '',
+        _hp: '',
+      });
     } catch (err) {
       setStatus({ loading: false, success: '', error: err.message || 'Could not submit inquiry. Please try again.' });
     }
@@ -61,9 +84,9 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Contact Sernite"
+        eyebrow="Contact SERNITE"
         title="Start a Conversation With Our Team"
-        description="Have a question about our capabilities, partnerships, or ongoing support? Send us a message and a Sernite advisor will respond within one business day."
+        description="Have a question about our capabilities, partnerships, or ongoing support? Send us a message and our team will review it within one business day."
         breadcrumbs={[{ label: 'Contact Us' }]}
       />
 
@@ -73,7 +96,7 @@ export default function ContactPage() {
           <div>
             <div className="eyebrow">Direct Channels</div>
             <h2 className="section-title">We’re Ready to Help</h2>
-            <p style={{ marginBottom: '2rem', color: '#475569' }}>
+            <p style={{ marginBottom: '2rem', color: 'var(--slate-600)' }}>
               Looking for a structured project estimate with scope, timeline, and budget fields? Use our dedicated{' '}
               <Link to="/request-quote" style={{ color: '#0d9488', fontWeight: 600 }}>Request a Quote</Link> form.
             </p>
@@ -82,29 +105,24 @@ export default function ContactPage() {
               <div className="card" style={{ flexDirection: 'row', gap: '1rem', alignItems: 'center' }}>
                 <div className="card-icon" style={{ marginBottom: 0 }}><Mail size={20} /></div>
                 <div>
-                  <h4 style={{ marginBottom: '0.15rem' }}>Email Us</h4>
-                  <p style={{ fontSize: '0.92rem', color: '#475569' }}>hello@sernite.com · sales@sernite.com</p>
-                </div>
-              </div>
-              <div className="card" style={{ flexDirection: 'row', gap: '1rem', alignItems: 'center' }}>
-                <div className="card-icon" style={{ marginBottom: 0 }}><Phone size={20} /></div>
-                <div>
-                  <h4 style={{ marginBottom: '0.15rem' }}>Phone</h4>
-                  <p style={{ fontSize: '0.92rem', color: '#475569' }}>+91 (80) 4120-8890</p>
+                  <h3 style={{ fontSize: '1rem', marginBottom: '0.15rem' }}>Email Us</h3>
+                  <a href="mailto:hello@sernite.com" style={{ fontSize: '0.92rem', color: '#0d9488', fontWeight: 600 }}>
+                    hello@sernite.com
+                  </a>
                 </div>
               </div>
               <div className="card" style={{ flexDirection: 'row', gap: '1rem', alignItems: 'center' }}>
                 <div className="card-icon" style={{ marginBottom: 0 }}><MapPin size={20} /></div>
                 <div>
-                  <h4 style={{ marginBottom: '0.15rem' }}>Engineering Hubs</h4>
-                  <p style={{ fontSize: '0.92rem', color: '#475569' }}>Outer Ring Road, Bengaluru & Cyber City, Gurugram (Delhi NCR)</p>
+                  <h3 style={{ fontSize: '1rem', marginBottom: '0.15rem' }}>Location</h3>
+                  <p style={{ fontSize: '0.92rem', color: 'var(--slate-600)', marginBottom: 0 }}>India · Remote-First Digital Engineering</p>
                 </div>
               </div>
               <div className="card" style={{ flexDirection: 'row', gap: '1rem', alignItems: 'center' }}>
                 <div className="card-icon" style={{ marginBottom: 0 }}><Clock size={20} /></div>
                 <div>
-                  <h4 style={{ marginBottom: '0.15rem' }}>Business Hours</h4>
-                  <p style={{ fontSize: '0.92rem', color: '#475569' }}>Monday – Friday, 9:00 AM – 7:00 PM IST</p>
+                  <h3 style={{ fontSize: '1rem', marginBottom: '0.15rem' }}>Business Hours</h3>
+                  <p style={{ fontSize: '0.92rem', color: 'var(--slate-600)', marginBottom: 0 }}>Monday – Friday, 9:00 AM – 7:00 PM IST</p>
                 </div>
               </div>
             </div>
@@ -112,9 +130,9 @@ export default function ContactPage() {
 
           {/* Working Contact Form */}
           <div className="form-card">
-            <h3 style={{ fontSize: '1.35rem', marginBottom: '0.4rem' }}>Send Us a Message</h3>
-            <p style={{ fontSize: '0.9rem', color: '#64748b', marginBottom: '1.5rem' }}>
-              All inquiries are securely logged in our system and routed directly to the relevant practice lead.
+            <h2 style={{ fontSize: '1.35rem', marginBottom: '0.4rem' }}>Send Us a Message</h2>
+            <p style={{ fontSize: '0.9rem', color: 'var(--slate-500)', marginBottom: '1.5rem' }}>
+              Submitted messages are stored securely in MongoDB for review in the SERNITE Admin Portal.
             </p>
 
             {status.success && (
@@ -132,14 +150,20 @@ export default function ContactPage() {
             )}
 
             <form onSubmit={handleSubmit} noValidate>
+              {/* Hidden honeypot field for spam bots */}
+              <div style={{ position: 'absolute', left: '-9999px' }} aria-hidden="true">
+                <label htmlFor="contact-hp">Leave this field empty</label>
+                <input id="contact-hp" name="_hp" tabIndex={-1} autoComplete="off" value={form._hp} onChange={handleChange} />
+              </div>
+
               <div className="form-grid">
                 <div className="form-group">
                   <label className="form-label" htmlFor="contact-name">Full Name *</label>
-                  <input id="contact-name" name="name" className="form-input" value={form.name} onChange={handleChange} placeholder="Jane Doe" required />
+                  <input id="contact-name" name="name" className="form-input" value={form.name} onChange={handleChange} placeholder="Your full name" required />
                 </div>
                 <div className="form-group">
                   <label className="form-label" htmlFor="contact-email">Work Email *</label>
-                  <input id="contact-email" name="email" type="email" className="form-input" value={form.email} onChange={handleChange} placeholder="jane@company.com" required />
+                  <input id="contact-email" name="email" type="email" className="form-input" value={form.email} onChange={handleChange} placeholder="you@company.com" required />
                 </div>
                 <div className="form-group">
                   <label className="form-label" htmlFor="contact-phone">Phone Number</label>
@@ -147,11 +171,11 @@ export default function ContactPage() {
                 </div>
                 <div className="form-group">
                   <label className="form-label" htmlFor="contact-company">Company / Organization</label>
-                  <input id="contact-company" name="company" className="form-input" value={form.company} onChange={handleChange} placeholder="Acme Technologies" />
+                  <input id="contact-company" name="company" className="form-input" value={form.company} onChange={handleChange} placeholder="Your organization" />
                 </div>
                 <div className="form-group full">
                   <label className="form-label" htmlFor="contact-subject">Subject *</label>
-                  <input id="contact-subject" name="subject" className="form-input" value={form.subject} onChange={handleChange} placeholder="How can Sernite help?" required />
+                  <input id="contact-subject" name="subject" className="form-input" value={form.subject} onChange={handleChange} placeholder="How can SERNITE help?" required />
                 </div>
                 <div className="form-group full">
                   <label className="form-label" htmlFor="contact-message">Message *</label>
@@ -161,7 +185,7 @@ export default function ContactPage() {
 
               <button type="submit" className="btn btn-primary" style={{ width: '100%' }} disabled={status.loading}>
                 <Send size={16} />
-                {status.loading ? 'Submitting Message...' : 'Submit Inquiry'}
+                {status.loading ? 'Saving Message...' : 'Submit Inquiry'}
               </button>
             </form>
           </div>

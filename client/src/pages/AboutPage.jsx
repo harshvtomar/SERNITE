@@ -5,42 +5,42 @@ import PageHeader from '../components/PageHeader';
 
 export default function AboutPage() {
   const values = [
-    { icon: Shield, title: 'Engineering Integrity', desc: 'We never ship insecure shortcuts or brittle demos. Every system is validated, tested, and documented.' },
+    { icon: Shield, title: 'Engineering Integrity', desc: 'We prioritize secure, maintainable engineering over brittle demos—every system is validated, tested, and documented.' },
     { icon: Code2, title: 'Pragmatic Craft', desc: 'We choose proven, maintainable architectures over hype—optimizing for your team’s long-term velocity.' },
     { icon: Users, title: 'Radical Transparency', desc: 'Clear milestone estimates, direct access to engineers, and honest trade-off discussions from day one.' },
   ];
 
   const principles = [
-    'Discovery before code: align technical architecture strictly to measurable business KPIs.',
+    'Discovery before code: align technical architecture strictly to concrete product and operational goals.',
     'Modular design systems and reusable full-stack components that reduce maintenance overhead.',
-    'Security-by-design with encrypted credentials, JWT/RBAC enforcement, and server-side validation.',
-    'Continuous delivery with live staging environments so stakeholders inspect real progress weekly.',
+    'Security-by-design with hashed credentials, JWT/RBAC enforcement, and server-side validation.',
+    'Iterative delivery with live staging environments so stakeholders inspect working progress every sprint.',
   ];
 
   return (
     <>
       <PageHeader
-        eyebrow="About Sernite"
-        title="Technology Services Engineered for Real-World Scale"
-        description="Sernite is a full-stack technology services company helping startups, growing businesses, and enterprises turn ambitious software goals into dependable production systems."
+        eyebrow="About SERNITE"
+        title="Technology Services Engineered for Maintainable Scale"
+        description="SERNITE is a full-stack technology services practice focused on helping startups and growing businesses turn software roadmaps into dependable production systems."
         breadcrumbs={[{ label: 'About Us' }]}
       />
 
       <section className="section">
         <div className="container grid grid-2" style={{ gap: '3rem', alignItems: 'center' }}>
           <div>
-            <div className="eyebrow">Company Background</div>
-            <h2 className="section-title">Bridging Business Strategy and Deep Technical Execution</h2>
+            <div className="eyebrow">Who We Are</div>
+            <h2 className="section-title">Bridging Product Strategy and Full-Stack Execution</h2>
             <p style={{ marginBottom: '1rem' }}>
-              Founded by senior software architects and product leaders, Sernite was created to close the gap between strategy consultancies that don’t ship code and agencies that ship fragile prototypes.
+              SERNITE brings together product architecture, UI/UX design, full-stack engineering, and cloud deployment under a single cohesive workflow—avoiding the handoff gaps between strategy, design, and code.
             </p>
-            <p style={{ color: '#475569', marginBottom: '1.5rem' }}>
-              Today, our multidisciplinary teams span web engineering, custom software, native & cross-platform mobile apps, cloud infrastructure, artificial intelligence, UI/UX design, e-commerce, and custom CRM/ERP development—serving clients across FinTech, Healthcare, Retail, Logistics, and Manufacturing.
+            <p style={{ color: 'var(--slate-600)', marginBottom: '1.5rem' }}>
+              Our capabilities span web engineering, custom software, native & cross-platform mobile apps, cloud infrastructure, artificial intelligence, UI/UX design, e-commerce, and custom CRM/ERP development across FinTech, Healthcare, Retail, Logistics, and Manufacturing.
             </p>
             <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
               <Link to="/services" className="btn btn-primary">Explore Services</Link>
               <Link to="/portfolio" className="btn btn-outline">View Portfolio</Link>
-              <Link to="/team" className="btn btn-outline">Meet Our Team</Link>
+              <Link to="/team" className="btn btn-outline">Engineering Practices</Link>
             </div>
           </div>
 
@@ -51,7 +51,7 @@ export default function AboutPage() {
                 <h3 className="card-title" style={{ marginBottom: 0 }}>Our Mission</h3>
               </div>
               <p className="card-text" style={{ marginBottom: 0 }}>
-                To empower growing organizations with resilient, secure, and intuitive software that accelerates operations and creates lasting competitive advantage.
+                To help organizations build resilient, secure, and accessible software that simplifies operations and scales cleanly.
               </p>
             </div>
             <div className="card" style={{ borderLeft: '4px solid #0f243e' }}>
@@ -60,7 +60,7 @@ export default function AboutPage() {
                 <h3 className="card-title" style={{ marginBottom: 0 }}>Our Vision</h3>
               </div>
               <p className="card-text" style={{ marginBottom: 0 }}>
-                To be the most trusted engineering partner for businesses modernizing their digital platforms, cloud infrastructure, and intelligent workflows.
+                To be a dependable engineering partner for businesses modernizing their digital platforms, cloud infrastructure, and intelligent workflows.
               </p>
             </div>
             <div className="card" style={{ borderLeft: '4px solid #14b8a6' }}>
@@ -69,7 +69,7 @@ export default function AboutPage() {
                 <h3 className="card-title" style={{ marginBottom: 0 }}>Our Approach</h3>
               </div>
               <p className="card-text" style={{ marginBottom: 0 }}>
-                Small, senior, cross-functional squads combining architecture, UX research, full-stack engineering, and DevOps for seamless end-to-end accountability.
+                Focused cross-functional pods combining architecture, UX design, full-stack engineering, and DevOps for clear end-to-end accountability.
               </p>
             </div>
           </div>
@@ -80,7 +80,7 @@ export default function AboutPage() {
         <div className="container">
           <div className="section-header centered">
             <div className="eyebrow">Core Values</div>
-            <h2 className="section-title">How We Work With Every Client</h2>
+            <h2 className="section-title">How We Work on Every Project</h2>
           </div>
           <div className="grid grid-3">
             {values.map((v, idx) => {
@@ -99,7 +99,7 @@ export default function AboutPage() {
 
       <section className="section">
         <div className="container">
-          <div className="card" style={{ padding: '2.25rem', background: '#f8fafc' }}>
+          <div className="card" style={{ padding: '2.25rem' }}>
             <div className="eyebrow">Working Principles</div>
             <h2 className="section-title">What You Can Expect in Every Engagement</h2>
             <div className="grid grid-2" style={{ marginTop: '1.25rem' }}>

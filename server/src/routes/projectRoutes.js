@@ -5,14 +5,46 @@ const { protectAdmin } = require('../middleware/auth');
 const { handleValidation } = require('../middleware/validate');
 const { escapeRegex, pickFields } = require('../utils/sanitize');
 
-const PROJECT_FIELDS = ['title', 'slug', 'category', 'client', 'industry', 'summary', 'challenge', 'solution', 'deliverables', 'outcomes', 'technologies', 'highlights', 'relatedServiceSlug', 'imageUrl', 'duration', 'featured', 'isCaseStudy'];
+const PROJECT_FIELDS = [
+  'title',
+  'slug',
+  'category',
+  'client',
+  'industry',
+  'status',
+  'isIllustrative',
+  'published',
+  'summary',
+  'challenge',
+  'solution',
+  'architecture',
+  'deliverables',
+  'outcomes',
+  'technologies',
+  'highlights',
+  'relatedServiceSlug',
+  'imageUrl',
+  'duration',
+  'featured',
+  'isCaseStudy',
+];
 
 const router = express.Router();
 
-// GET /api/projects - Public list (supports ?category=, ?featured=true, ?isCaseStudy=true, ?service=, ?search=)
+// GET /api/projects/admin/all - Admin list all projects including unpublished drafts
+router.get('/admin/all', protectAdmin, async (_req, res, next) => {
+  try {
+    const projects = await Project.find().sort({ featured: -1, createdAt: -1 });
+    res.json({ success: true, count: projects.length, projects });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// GET /api/projects - Public published list (supports ?category=, ?featured=true, ?isCaseStudy=true, ?service=, ?search=)
 router.get('/', async (req, res, next) => {
   try {
-    const filter = {};
+    const filter = { published: { $ne: false } };
     if (req.query.category && req.query.category !== 'All') filter.category = req.query.category;
     if (req.query.featured === 'true') filter.featured = true;
     if (req.query.isCaseStudy === 'true') filter.isCaseStudy = true;
@@ -24,7 +56,7 @@ router.get('/', async (req, res, next) => {
 
     const [projects, categories] = await Promise.all([
       Project.find(filter).sort({ featured: -1, createdAt: -1 }),
-      Project.distinct('category'),
+      Project.distinct('category', { published: { $ne: false } }),
     ]);
 
     res.json({ success: true, count: projects.length, projects, categories });
@@ -33,12 +65,15 @@ router.get('/', async (req, res, next) => {
   }
 });
 
-// GET /api/projects/:slug - Public single project/case study
+// GET /api/projects/:slug - Public single published project/case study
 router.get('/:slug', async (req, res, next) => {
   try {
     const { slug } = req.params;
     const isObjectId = /^[0-9a-fA-F]{24}$/.test(slug);
-    const project = isObjectId ? await Project.findById(slug) : await Project.findOne({ slug });
+    const query = isObjectId
+      ? { _id: slug, published: { $ne: false } }
+      : { slug: slug.toLowerCase(), published: { $ne: false } };
+    const project = await Project.findOne(query);
     if (!project) return res.status(404).json({ success: false, message: 'Project not found.' });
     res.json({ success: true, project });
   } catch (err) {
@@ -69,7 +104,10 @@ router.post(
 // PUT /api/projects/:id - Admin update project
 router.put('/:id', protectAdmin, async (req, res, next) => {
   try {
-    const project = await Project.findByIdAndUpdate(req.params.id, pickFields(req.body, PROJECT_FIELDS), { new: true, runValidators: true });
+    const project = await Project.findByIdAndUpdate(req.params.id, pickFields(req.body, PROJECT_FIELDS), {
+      new: true,
+      runValidators: true,
+    });
     if (!project) return res.status(404).json({ success: false, message: 'Project not found.' });
     res.json({ success: true, message: 'Project updated successfully.', project });
   } catch (err) {

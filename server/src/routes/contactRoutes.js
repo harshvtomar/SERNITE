@@ -1,6 +1,10 @@
 const express = require('express');
 const { createRateLimiter } = require('../middleware/rateLimit');
-const contactLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, max: 20, message: 'Too many contact submissions. Please try again later.' });
+const contactLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 20,
+  message: 'Too many contact submissions. Please try again later.',
+});
 const { body } = require('express-validator');
 const Contact = require('../models/Contact');
 const { optionalUser, protectAdmin } = require('../middleware/auth');
@@ -16,7 +20,6 @@ const checkHoneypot = (req, res, next) => {
   next();
 };
 
-
 // POST /api/contacts - Public contact form submission
 router.post(
   '/',
@@ -26,7 +29,11 @@ router.post(
   [
     body('name').trim().isLength({ min: 2, max: 120 }).withMessage('Please enter your full name.'),
     body('email').isEmail().normalizeEmail({ gmail_remove_dots: false }).withMessage('Please enter a valid email address.'),
-    body('phone').optional({ checkFalsy: true }).trim().isLength({ max: 30 }),
+    body('phone')
+      .optional({ checkFalsy: true })
+      .trim()
+      .matches(/^[+\d\s().-]{7,25}$/)
+      .withMessage('Please enter a valid phone number (7–25 digits/symbols).'),
     body('company').optional({ checkFalsy: true }).trim().isLength({ max: 120 }),
     body('subject').trim().isLength({ min: 3, max: 200 }).withMessage('Subject must be at least 3 characters.'),
     body('message').trim().isLength({ min: 10, max: 5000 }).withMessage('Message must be at least 10 characters.'),
@@ -46,7 +53,7 @@ router.post(
 
       res.status(201).json({
         success: true,
-        message: 'Thank you for contacting Sernite. Our team will respond within one business day.',
+        message: 'Your message has been saved. Our team will review it and follow up within one business day.',
         contact,
       });
     } catch (err) {

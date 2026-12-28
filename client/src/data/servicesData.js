@@ -232,7 +232,7 @@ export const SERVICES = [
     businessProblem:
       'Manual server provisioning, fragile single-instance deployments, and unmonitored cloud resources lead to unplanned outages, slow release cycles, and inflated monthly bills.',
     solutions: [
-      { title: 'Cloud Architecture & Hosting', desc: 'Multi-AZ auto-scaling VPC architectures engineered for 99.95%+ uptime.' },
+      { title: 'Cloud Architecture & Hosting', desc: 'Multi-AZ auto-scaling VPC architectures engineered for high availability and resilient failover.' },
       { title: 'Zero-Downtime Cloud Migration', desc: 'Phased database replication and blue-green traffic cutovers from legacy servers.' },
       { title: 'DevOps, Containers & CI/CD', desc: 'Docker, Kubernetes (EKS/AKS/GKE), Terraform IaC, and GitHub Actions pipelines.' },
       { title: 'Cloud Security & FinOps', desc: 'IAM least-privilege hardening, automated backups, observability, and cost right-sizing.' },

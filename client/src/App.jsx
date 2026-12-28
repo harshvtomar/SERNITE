@@ -27,6 +27,7 @@ const CRMERPDevelopmentPage = lazy(() => import('./pages/services/CRMERPDevelopm
 
 const PortfolioPage = lazy(() => import('./pages/PortfolioPage'));
 const CaseStudiesPage = lazy(() => import('./pages/CaseStudiesPage'));
+const CaseStudyDetailPage = lazy(() => import('./pages/CaseStudyDetailPage'));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
 const TeamPage = lazy(() => import('./pages/TeamPage'));
 const CareersPage = lazy(() => import('./pages/CareersPage'));
@@ -45,34 +46,36 @@ const ManageInquiriesPage = lazy(() => import('./pages/ManageInquiriesPage'));
 
 const SITE_ORIGIN = 'https://sernite-sooty.vercel.app';
 
+const NOINDEX_PREFIXES = ['/admin', '/dashboard', '/login', '/register'];
+
 const ROUTE_META = {
   '/': {
     title: 'SERNITE | Technology Services & Digital Engineering',
-    desc: 'Enterprise web, custom software, mobile, cloud, AI/ML, UI/UX, e-commerce, and custom CRM/ERP digital engineering.',
+    desc: 'Full-stack web, custom software, mobile, cloud, AI/ML, UI/UX, e-commerce, and custom CRM/ERP digital engineering.',
   },
   '/about': { title: 'About Us | SERNITE', desc: 'Learn about SERNITE’s mission, engineering philosophy, and full-lifecycle technology capabilities.' },
   '/services': { title: 'Our Services | SERNITE', desc: 'Explore all 10 SERNITE technology practices spanning web, mobile, cloud, AI/ML, design, e-commerce, and CRM/ERP.' },
   '/industries': { title: 'Industries We Serve | SERNITE', desc: 'Domain-aware digital engineering for FinTech, Healthcare, Retail, Logistics, Manufacturing, and SaaS.' },
-  '/contact': { title: 'Contact Us | SERNITE', desc: 'Reach SERNITE’s engineering and advisory team with your questions or partnership inquiries.' },
+  '/contact': { title: 'Contact Us | SERNITE', desc: 'Reach SERNITE’s engineering team with your questions or partnership inquiries.' },
   '/services/web-development': { title: 'Web Development Services | SERNITE', desc: 'Responsive corporate websites, web portals, and full-stack React/Node web applications.' },
   '/services/software-development': { title: 'Software Development Services | SERNITE', desc: 'Custom business software, enterprise portals, and workflow automation built around your processes.' },
   '/services/mobile-app-development': { title: 'Mobile App Development | SERNITE', desc: 'Native iOS, native Android, and cross-platform mobile applications engineered for speed and retention.' },
   '/services/android-app-development': { title: 'Android App Development | SERNITE', desc: 'Offline-capable native Kotlin and Jetpack Compose Android applications.' },
   '/services/ios-app-development': { title: 'iOS App Development | SERNITE', desc: 'Refined native Swift and SwiftUI applications crafted to Apple Human Interface Guidelines.' },
   '/services/cloud-computing': { title: 'Cloud Computing Services | SERNITE', desc: 'AWS, Azure, and GCP architecture, zero-downtime migration, Kubernetes, Terraform, and FinOps.' },
-  '/services/ai-ml': { title: 'Artificial Intelligence & Machine Learning | SERNITE', desc: 'Production ML models, predictive analytics, document automation, and enterprise RAG assistants.' },
+  '/services/ai-ml': { title: 'Artificial Intelligence & Machine Learning | SERNITE', desc: 'Production ML models, predictive analytics, document automation, and grounded RAG assistants.' },
   '/services/ui-ux-design': { title: 'UI/UX Design Services | SERNITE', desc: 'UX research, interactive Figma prototypes, and WCAG 2.1 AA design systems.' },
   '/services/ecommerce-development': { title: 'E-commerce Development | SERNITE', desc: 'High-conversion headless D2C and B2B storefronts with multi-gateway checkout and ERP sync.' },
   '/services/crm-erp-development': { title: 'Custom CRM & ERP Development | SERNITE', desc: 'Tailored sales, inventory, operations, and executive reporting platforms.' },
-  '/portfolio': { title: 'Our Portfolio | SERNITE', desc: 'Explore SERNITE’s representative web, mobile, cloud, AI/ML, e-commerce, and ERP work.' },
-  '/case-studies': { title: 'Case Studies | SERNITE', desc: 'In-depth client challenges, architectures, deliverables, and measurable outcomes.' },
-  '/projects': { title: 'Our Projects | SERNITE', desc: 'Searchable technical directory of SERNITE engineering projects.' },
-  '/team': { title: 'Our Team | SERNITE', desc: 'Meet the architects, engineers, and product designers behind SERNITE.' },
+  '/portfolio': { title: 'Our Portfolio | SERNITE', desc: 'Explore SERNITE’s demonstration portfolio and reference web, mobile, cloud, AI/ML, and ERP architectures.' },
+  '/case-studies': { title: 'Case Studies | SERNITE', desc: 'Technical challenges, proposed architectures, and key deliverables across core industries.' },
+  '/projects': { title: 'Our Projects | SERNITE', desc: 'Searchable technical directory of SERNITE engineering projects and reference builds.' },
+  '/team': { title: 'Engineering Practices | SERNITE', desc: 'Explore the cross-functional engineering and design practices behind SERNITE.' },
   '/careers': { title: 'Careers & Job Opportunities | SERNITE', desc: 'Explore open engineering, cloud, mobile, AI/ML, and design roles at SERNITE.' },
-  '/blog': { title: 'Blog & Engineering Insights | SERNITE', desc: 'Technical articles and playbooks on MERN architecture, cloud migration, mobile, and enterprise AI.' },
-  '/testimonials': { title: 'Client Testimonials | SERNITE', desc: 'Client feedback and reviews from engineering and operations leaders.' },
+  '/blog': { title: 'Blog & Engineering Insights | SERNITE', desc: 'Technical articles and playbooks on MERN architecture, cloud migration, mobile, and practical AI.' },
+  '/testimonials': { title: 'Client Testimonials | SERNITE', desc: 'Verified client feedback and engagement reviews for SERNITE.' },
   '/faq': { title: 'Frequently Asked Questions | SERNITE', desc: 'Answers about SERNITE services, project process, timelines, IP ownership, and support.' },
-  '/request-quote': { title: 'Request a Quote | SERNITE', desc: 'Share your project requirements and receive a tailored technical approach and estimate.' },
+  '/request-quote': { title: 'Request a Quote | SERNITE', desc: 'Share your project requirements and use our interactive scope estimator.' },
   '/register': { title: 'Create Account | SERNITE', desc: 'Register for a SERNITE client portal account to track quotes, messages, and job applications.' },
   '/login': { title: 'Sign In | SERNITE', desc: 'Sign in securely with email/password or Google to access your SERNITE dashboard.' },
   '/dashboard': { title: 'Client Dashboard | SERNITE', desc: 'Manage your profile and track submitted project quotes, messages, and applications.' },
@@ -80,6 +83,16 @@ const ROUTE_META = {
   '/admin': { title: 'Admin Dashboard | SERNITE', desc: 'SERNITE administrative control centre for content, portfolio, blogs, and inquiries.' },
   '/admin/inquiries': { title: 'Manage Contact Inquiries | SERNITE', desc: 'Review, annotate, export, and update client contact messages and quote requests.' },
 };
+
+function setMetaTag(selector, attr, value, createTag) {
+  let el = document.querySelector(selector);
+  if (!el && createTag) {
+    el = document.createElement('meta');
+    Object.entries(createTag).forEach(([k, v]) => el.setAttribute(k, v));
+    document.head.appendChild(el);
+  }
+  if (el) el.setAttribute(attr, value);
+}
 
 function RouteObserver() {
   const { pathname } = useLocation();
@@ -90,15 +103,21 @@ function RouteObserver() {
       ROUTE_META[pathname] ||
       (pathname.startsWith('/blog/')
         ? { title: 'Engineering Article | SERNITE Blog', desc: 'Read technical insights from the SERNITE engineering team.' }
+        : pathname.startsWith('/case-studies/')
+        ? { title: 'Case Study | SERNITE', desc: 'Detailed engineering architecture and technical breakdown from SERNITE.' }
         : ROUTE_META['/']);
 
+    const shouldNoIndex = NOINDEX_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+
     document.title = meta.title;
-    const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', meta.desc);
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', meta.title);
-    const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute('content', `${SITE_ORIGIN}${pathname}`);
+    setMetaTag('meta[name="description"]', 'content', meta.desc);
+    setMetaTag('meta[property="og:title"]', 'content', meta.title);
+    setMetaTag('meta[property="og:description"]', 'content', meta.desc);
+    setMetaTag('meta[property="og:url"]', 'content', `${SITE_ORIGIN}${pathname}`);
+    setMetaTag('meta[name="twitter:title"]', 'content', meta.title);
+    setMetaTag('meta[name="twitter:description"]', 'content', meta.desc);
+    setMetaTag('meta[name="robots"]', 'content', shouldNoIndex ? 'noindex, nofollow' : 'index, follow', { name: 'robots' });
+
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', `${SITE_ORIGIN}${pathname}`);
   }, [pathname]);
@@ -165,6 +184,7 @@ export default function App() {
 
                 <Route path="/portfolio" element={<PortfolioPage />} />
                 <Route path="/case-studies" element={<CaseStudiesPage />} />
+                <Route path="/case-studies/:slug" element={<CaseStudyDetailPage />} />
                 <Route path="/projects" element={<ProjectsPage />} />
                 <Route path="/team" element={<TeamPage />} />
                 <Route path="/careers" element={<CareersPage />} />

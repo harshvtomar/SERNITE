@@ -1,6 +1,10 @@
 const express = require('express');
 const { createRateLimiter } = require('../middleware/rateLimit');
-const inquiryLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, max: 20, message: 'Too many quote requests. Please try again later.' });
+const inquiryLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 20,
+  message: 'Too many quote requests. Please try again later.',
+});
 const { body } = require('express-validator');
 const Inquiry = require('../models/Inquiry');
 const { optionalUser, protectAdmin } = require('../middleware/auth');
@@ -16,7 +20,6 @@ const checkHoneypot = (req, res, next) => {
   next();
 };
 
-
 // POST /api/inquiries - Public Request a Quote submission
 router.post(
   '/',
@@ -26,7 +29,11 @@ router.post(
   [
     body('name').trim().isLength({ min: 2, max: 120 }).withMessage('Full name is required.'),
     body('email').isEmail().normalizeEmail({ gmail_remove_dots: false }).withMessage('Valid email address is required.'),
-    body('phone').optional({ checkFalsy: true }).trim().isLength({ max: 30 }),
+    body('phone')
+      .optional({ checkFalsy: true })
+      .trim()
+      .matches(/^[+\d\s().-]{7,25}$/)
+      .withMessage('Please enter a valid phone number (7–25 digits/symbols).'),
     body('company').optional({ checkFalsy: true }).trim().isLength({ max: 120 }),
     body('serviceInterest').trim().notEmpty().withMessage('Please select a service of interest.'),
     body('projectDescription')
@@ -53,7 +60,7 @@ router.post(
 
       res.status(201).json({
         success: true,
-        message: 'Your quote request has been received. A Sernite solutions architect will contact you within 24 hours.',
+        message: 'Your quote request has been saved. Our engineering team will review your scope and follow up within one business day.',
         inquiry,
       });
     } catch (err) {

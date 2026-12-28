@@ -4,5 +4,7 @@ Disallow: /admin
 Disallow: /admin/login
 Disallow: /admin/inquiries
 Disallow: /dashboard
+Disallow: /login
+Disallow: /register
 
 Sitemap: https://sernite-sooty.vercel.app/sitemap.xml

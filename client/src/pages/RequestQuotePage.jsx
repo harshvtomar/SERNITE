@@ -22,6 +22,7 @@ export default function RequestQuotePage() {
     timeline: '1 – 3 Months',
     projectDescription: '',
     requirements: '',
+    _hp: '',
   });
   const [est, setEst] = useState({
     tier: 'Standard',
@@ -92,11 +93,15 @@ export default function RequestQuotePage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (status.loading) return;
     if (form.name.trim().length < 2) {
       return setStatus({ loading: false, success: '', error: 'Please enter your full name.' });
     }
-    if (!/^\S+@\S+\.\S+$/.test(form.email)) {
+    if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) {
       return setStatus({ loading: false, success: '', error: 'Please enter a valid email address.' });
+    }
+    if (form.phone.trim() && !/^[+\d\s().-]{7,25}$/.test(form.phone.trim())) {
+      return setStatus({ loading: false, success: '', error: 'Please enter a valid phone number (7–25 characters).' });
     }
     if (form.projectDescription.trim().length < 15) {
       return setStatus({ loading: false, success: '', error: 'Please describe your project scope (at least 15 characters).' });
@@ -105,7 +110,10 @@ export default function RequestQuotePage() {
     setStatus({ loading: true, success: '', error: '' });
     try {
       const res = await api.submitInquiry(form);
-      setStatus({ loading: false, success: res.message, error: '' });
+      if (!res?.success || !res?.inquiry?._id) {
+        throw new Error('The server did not confirm that your quote request was saved. Please try again.');
+      }
+      setStatus({ loading: false, success: res.message || 'Your quote request has been saved.', error: '' });
       setForm((prev) => ({ ...prev, projectDescription: '', requirements: '' }));
     } catch (err) {
       setStatus({ loading: false, success: '', error: err.message || 'Could not submit quote request.' });
@@ -151,6 +159,10 @@ export default function RequestQuotePage() {
             )}
 
             <form onSubmit={handleSubmit} noValidate>
+              <div style={{ position: 'absolute', left: '-9999px' }} aria-hidden="true">
+                <label htmlFor="q-hp">Leave this field empty</label>
+                <input id="q-hp" name="_hp" tabIndex={-1} autoComplete="off" value={form._hp} onChange={handleChange} />
+              </div>
               <div className="form-grid">
                 <div className="form-group">
                   <label className="form-label" htmlFor="q-name">Full Name *</label>
@@ -228,7 +240,7 @@ export default function RequestQuotePage() {
                     style={{ minHeight: '90px' }}
                     value={form.requirements}
                     onChange={handleChange}
-                    placeholder="e.g., Payment gateway integrations, SSO, HIPAA/SOC-2 alignment, existing ERP APIs..."
+                    placeholder="e.g., Payment gateway integrations, SSO, role-based access control, existing ERP APIs..."
                   />
                 </div>
               </div>

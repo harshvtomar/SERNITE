@@ -1,7 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, Linkedin, Github, Twitter } from 'lucide-react';
+import { Mail, MapPin, Linkedin, Github, Twitter } from 'lucide-react';
 import { SERVICES } from '../data/servicesData';
+
+const SOCIAL_LINKS = [
+  { href: import.meta.env.VITE_LINKEDIN_URL, label: 'SERNITE on LinkedIn', Icon: Linkedin },
+  { href: import.meta.env.VITE_GITHUB_URL, label: 'SERNITE on GitHub', Icon: Github },
+  { href: import.meta.env.VITE_X_URL, label: 'SERNITE on X', Icon: Twitter },
+].filter((item) => typeof item.href === 'string' && /^https?:\/\/.+/.test(item.href.trim()));
 
 export default function Footer() {
   return (
@@ -17,17 +23,17 @@ export default function Footer() {
               </span>
             </Link>
             <p style={{ fontSize: '0.9rem', color: '#94a3b8', marginBottom: '1.25rem', maxWidth: '320px' }}>
-              Full-stack digital engineering partner helping startups, mid-market companies, and enterprises build scalable web, mobile, cloud, and AI solutions.
+              Full-stack digital engineering partner building web, mobile, cloud, AI, and custom software solutions.
             </p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', fontSize: '0.86rem' }}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
-                <Mail size={15} color="#14b8a6" /> hello@sernite.com
-              </span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
-                <Phone size={15} color="#14b8a6" /> +91 (80) 4120-8890
-              </span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
-                <MapPin size={15} color="#14b8a6" /> Bengaluru & Delhi NCR, India
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.86rem' }}>
+              <a
+                href="mailto:hello@sernite.com"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#e2e8f0' }}
+              >
+                <Mail size={15} color="#14b8a6" aria-hidden="true" /> hello@sernite.com
+              </a>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#cbd5e1' }}>
+                <MapPin size={15} color="#14b8a6" aria-hidden="true" /> India · Remote-First Engineering
               </span>
             </div>
           </div>
@@ -57,11 +63,12 @@ export default function Footer() {
               <li><Link to="/industries">Industries We Serve</Link></li>
               <li><Link to="/portfolio">Portfolio & Case Studies</Link></li>
               <li><Link to="/projects">Our Projects</Link></li>
-              <li><Link to="/team">Our Team</Link></li>
+              <li><Link to="/team">Engineering Practices</Link></li>
               <li><Link to="/careers">Careers / Jobs</Link></li>
               <li><Link to="/blog">Blog & Insights</Link></li>
               <li><Link to="/testimonials">Testimonials</Link></li>
               <li><Link to="/faq">FAQ</Link></li>
+              <li><Link to="/contact">Contact Us</Link></li>
               <li><Link to="/request-quote">Request a Quote</Link></li>
               <li><Link to="/dashboard">Client Portal</Link></li>
               <li><Link to="/admin">Admin Portal</Link></li>
@@ -70,18 +77,16 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Sernite Technology Services. All rights reserved.</span>
-          <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-              <Linkedin size={18} />
-            </a>
-            <a href="https://github.com" target="_blank" rel="noreferrer" aria-label="GitHub">
-              <Github size={18} />
-            </a>
-            <a href="https://x.com" target="_blank" rel="noreferrer" aria-label="Twitter">
-              <Twitter size={18} />
-            </a>
-          </div>
+          <span>© {new Date().getFullYear()} SERNITE Technology Services. All rights reserved.</span>
+          {SOCIAL_LINKS.length > 0 && (
+            <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+              {SOCIAL_LINKS.map(({ href, label, Icon }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
+                  <Icon size={18} />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </footer>
