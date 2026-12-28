@@ -1,0 +1,30 @@
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": "./client/dist",
+      "numberOfRuns": 3,
+      "url": [
+        "/",
+        "/about",
+        "/services",
+        "/portfolio",
+        "/case-studies",
+        "/contact",
+        "/request-quote",
+        "/blog"
+      ]
+    },
+    "assert": {
+      "assertions": {
+        "categories:performance": ["warn", { "minScore": 0.85 }],
+        "categories:accessibility": ["error", { "minScore": 0.90 }],
+        "categories:best-practices": ["warn", { "minScore": 0.90 }],
+        "categories:seo": ["warn", { "minScore": 0.90 }]
+      }
+    },
+    "upload": {
+      "target": "filesystem",
+      "outputDir": "./client/test-results/lighthouse"
+    }
+  }
+}

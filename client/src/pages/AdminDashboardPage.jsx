@@ -277,7 +277,7 @@ export default function AdminDashboardPage() {
                 </button>
               );
             })}
-            <Link to="/admin/inquiries" className="tab-btn" style={{ borderColor: '#0d9488', color: '#0d9488' }}>
+            <Link to="/admin/inquiries" className="tab-btn" style={{ borderColor: '#0d9488', color: '#0f766e' }}>
               <Mail size={15} /> Inquiries Console →
             </Link>
           </div>
@@ -297,7 +297,7 @@ export default function AdminDashboardPage() {
                     <div className="stat-card">
                       <div className="stat-label">Total Inquiries & Contacts</div>
                       <div className="stat-value">{stats.totalAllInquiries}</div>
-                      <div style={{ fontSize: '0.8rem', color: '#0d9488', fontWeight: 600 }}>
+                      <div style={{ fontSize: '0.8rem', color: '#0f766e', fontWeight: 600 }}>
                         {stats.newContacts + stats.newInquiries} New awaiting review
                       </div>
                     </div>
@@ -324,7 +324,7 @@ export default function AdminDashboardPage() {
                     {(() => {
                       const bars = [
                         { label: 'Users', value: stats.totalUsers || 0, color: '#0f243e' },
-                        { label: 'Quotes', value: stats.totalInquiries || 0, color: '#0d9488' },
+                        { label: 'Quotes', value: stats.totalInquiries || 0, color: '#0f766e' },
                         { label: 'Contacts', value: stats.totalContacts || 0, color: '#14b8a6' },
                         { label: 'Blogs', value: stats.totalBlogs || 0, color: '#1e426d' },
                         { label: 'Projects', value: stats.totalProjects || 0, color: '#0284c7' },

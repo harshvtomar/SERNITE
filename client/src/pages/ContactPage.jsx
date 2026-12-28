@@ -98,7 +98,7 @@ export default function ContactPage() {
             <h2 className="section-title">We’re Ready to Help</h2>
             <p style={{ marginBottom: '2rem', color: 'var(--slate-600)' }}>
               Looking for a structured project estimate with scope, timeline, and budget fields? Use our dedicated{' '}
-              <Link to="/request-quote" style={{ color: '#0d9488', fontWeight: 600 }}>Request a Quote</Link> form.
+              <Link to="/request-quote" style={{ color: '#0f766e', fontWeight: 600 }}>Request a Quote</Link> form.
             </p>
 
             <div className="grid" style={{ gap: '1rem' }}>
@@ -106,7 +106,7 @@ export default function ContactPage() {
                 <div className="card-icon" style={{ marginBottom: 0 }}><Mail size={20} /></div>
                 <div>
                   <h3 style={{ fontSize: '1rem', marginBottom: '0.15rem' }}>Email Us</h3>
-                  <a href="mailto:hello@sernite.com" style={{ fontSize: '0.92rem', color: '#0d9488', fontWeight: 600 }}>
+                  <a href="mailto:hello@sernite.com" style={{ fontSize: '0.92rem', color: '#0f766e', fontWeight: 600 }}>
                     hello@sernite.com
                   </a>
                 </div>

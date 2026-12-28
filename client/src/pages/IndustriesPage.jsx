@@ -33,7 +33,7 @@ export default function IndustriesPage() {
                   <span>{ind.solutions}</span>
                 </div>
                 <div>
-                  <strong style={{ color: '#0d9488' }}>Business Outcomes: </strong>
+                  <strong style={{ color: '#0f766e' }}>Business Outcomes: </strong>
                   <span>{ind.outcomes}</span>
                 </div>
               </div>

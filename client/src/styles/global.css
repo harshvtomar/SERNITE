@@ -3,7 +3,7 @@
   --navy-900: #0f243e;
   --navy-800: #163254;
   --navy-700: #1e426d;
-  --teal-600: #0d9488;
+  --teal-600: #0f766e;
   --teal-500: #14b8a6;
   --teal-100: #e6f6f5;
   --teal-50: #f0fafa;
@@ -1107,11 +1107,11 @@ textarea:focus-visible {
   background: #111c2d;
 }
 [data-theme="dark"] .btn-navy {
-  background: #0d9488;
+  background: #0f766e;
   color: #ffffff;
 }
 [data-theme="dark"] .step-num {
-  background: #0d9488;
+  background: #0f766e;
   color: #ffffff;
 }
 [data-theme="dark"] .hero,
@@ -1121,7 +1121,7 @@ textarea:focus-visible {
   background: #060d18;
 }
 [data-theme="dark"] .back-to-top {
-  background: #0d9488;
+  background: #0f766e;
 }
 
 /* Small-screen & 320px Overflow Protection */

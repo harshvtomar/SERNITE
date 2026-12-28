@@ -77,13 +77,13 @@ export default function RegisterPage() {
             </p>
 
             {status.success && (
-              <div className="alert alert-success">
+              <div className="alert alert-success" role="status">
                 <CheckCircle2 size={20} style={{ flexShrink: 0 }} />
                 <span>{status.success}</span>
               </div>
             )}
             {status.error && (
-              <div className="alert alert-error">
+              <div className="alert alert-error" role="alert">
                 <AlertCircle size={20} style={{ flexShrink: 0 }} />
                 <span>{status.error}</span>
               </div>
@@ -151,7 +151,7 @@ export default function RegisterPage() {
 
             <p style={{ textAlign: 'center', marginTop: '1.25rem', fontSize: '0.9rem', color: '#475569' }}>
               Already have an account?{' '}
-              <Link to="/login" style={{ color: '#0d9488', fontWeight: 600 }}>Sign in here</Link>
+              <Link to="/login" style={{ color: '#0f766e', fontWeight: 600 }}>Sign in here</Link>
             </p>
           </div>
         </div>

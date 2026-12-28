@@ -127,7 +127,7 @@ function RouteObserver() {
 
 function PageLoader() {
   return (
-    <div className="spinner-wrap" style={{ minHeight: '50vh' }}>
+    <div className="spinner-wrap" style={{ minHeight: '100vh' }}>
       <div className="spinner" />
       <span>Loading page...</span>
     </div>
