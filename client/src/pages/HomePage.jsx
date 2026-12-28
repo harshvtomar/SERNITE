@@ -4,9 +4,38 @@ import {
   ArrowRight, CheckCircle2, ShieldCheck, Zap, Users, Award, Star, Calendar,
 } from 'lucide-react';
 import { SERVICES } from '../data/servicesData';
-import { INDUSTRIES, TECH_STACK } from '../data/companyData';
+import { INDUSTRIES } from '../data/companyData';
 import ServiceIcon from '../components/ServiceIcon';
 import { api } from '../services/api';
+
+const TECH_CATEGORIES = [
+  {
+    title: 'Frontend & Mobile',
+    items: ['React.js', 'Next.js', 'TypeScript', 'React Native', 'Swift / SwiftUI', 'Kotlin / Compose'],
+  },
+  {
+    title: 'Backend & APIs',
+    items: ['Node.js', 'Express.js', 'Python / FastAPI', 'REST & GraphQL', 'JWT & OAuth 2.0'],
+  },
+  {
+    title: 'Data & AI / ML',
+    items: ['MongoDB', 'PostgreSQL', 'Redis', 'PyTorch', 'LangChain / RAG'],
+  },
+  {
+    title: 'Cloud, DevOps & Design',
+    items: ['AWS & Azure', 'Docker', 'Kubernetes', 'Terraform', 'GitHub Actions', 'Figma'],
+  },
+];
+
+const DEV_PROCESS = [
+  { num: '01', stage: 'Discovery', desc: 'Align on business goals, user journeys, and technical constraints.' },
+  { num: '02', stage: 'Planning', desc: 'Define system architecture, data schemas, milestones, and scope.' },
+  { num: '03', stage: 'UI/UX Design', desc: 'Create accessible wireframes, prototypes, and tokenized design systems.' },
+  { num: '04', stage: 'Development', desc: 'Ship modular frontend and backend features in agile two-week sprints.' },
+  { num: '05', stage: 'Testing', desc: 'Run automated API/unit tests, security audits, and responsive QA.' },
+  { num: '06', stage: 'Deployment', desc: 'Launch with CI/CD pipelines, HTTPS, monitoring, and zero-downtime cutover.' },
+  { num: '07', stage: 'Maintenance', desc: 'Provide SLA monitoring, security updates, and iterative roadmap delivery.' },
+];
 
 export default function HomePage() {
   const [featuredProjects, setFeaturedProjects] = useState([]);
@@ -32,40 +61,40 @@ export default function HomePage() {
         <div className="container hero-grid">
           <div>
             <div className="eyebrow" style={{ color: '#14b8a6' }}>
-              Sernite Technology Services
+              SERNITE Technology Services
             </div>
             <h1>Engineering Resilient Digital Products for Ambitious Businesses</h1>
             <p className="hero-desc">
-              From full-stack web platforms and native mobile apps to cloud modernization, enterprise AI, and custom CRM/ERP systems—Sernite turns complex technology roadmaps into dependable software.
+              From full-stack web platforms and native mobile apps to cloud modernization, enterprise AI, and custom CRM/ERP systems—SERNITE turns complex technology roadmaps into dependable production software.
             </p>
             <div className="hero-ctas">
               <Link to="/request-quote" className="btn btn-primary">
-                Request a Project Quote <ArrowRight size={17} />
+                Discuss Your Project <ArrowRight size={17} />
               </Link>
               <Link to="/services" className="btn btn-outline-light">
-                Explore Our 10 Services
+                Explore Our Services
               </Link>
             </div>
             <div className="hero-metrics">
               <div>
-                <div className="hero-metric-val">10+</div>
+                <div className="hero-metric-val">10</div>
                 <div className="hero-metric-label">Specialized Tech Practices</div>
               </div>
               <div>
-                <div className="hero-metric-val">99.95%</div>
-                <div className="hero-metric-label">Production Uptime Target</div>
+                <div className="hero-metric-val">Full-Stack</div>
+                <div className="hero-metric-label">Web, Mobile, Cloud & AI</div>
               </div>
               <div>
                 <div className="hero-metric-val">End-to-End</div>
-                <div className="hero-metric-label">Discovery to Cloud SLA</div>
+                <div className="hero-metric-label">Discovery to SLA Support</div>
               </div>
             </div>
           </div>
 
           <div className="hero-panel">
-            <h3 style={{ color: '#fff', marginBottom: '1rem', fontSize: '1.2rem' }}>
-              Why Technology Leaders Choose Sernite
-            </h3>
+            <h2 style={{ color: '#fff', marginBottom: '1rem', fontSize: '1.2rem' }}>
+              Why Engineering Leaders Choose SERNITE
+            </h2>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.9rem', color: '#e2e8f0', fontSize: '0.94rem' }}>
               <li style={{ display: 'flex', gap: '0.65rem' }}>
                 <CheckCircle2 size={18} color="#14b8a6" style={{ flexShrink: 0, marginTop: '3px' }} />
@@ -73,14 +102,14 @@ export default function HomePage() {
               </li>
               <li style={{ display: 'flex', gap: '0.65rem' }}>
                 <CheckCircle2 size={18} color="#14b8a6" style={{ flexShrink: 0, marginTop: '3px' }} />
-                <span><strong>Security & Compliance First:</strong> JWT/RBAC controls, hashed credentials, validated APIs, and cloud least-privilege.</span>
+                <span><strong>Security & Compliance First:</strong> JWT/RBAC controls, hashed credentials, validated APIs, and rate-limited endpoints.</span>
               </li>
               <li style={{ display: 'flex', gap: '0.65rem' }}>
                 <CheckCircle2 size={18} color="#14b8a6" style={{ flexShrink: 0, marginTop: '3px' }} />
-                <span><strong>Transparent Delivery:</strong> Bi-weekly live staging demos, clean Git history, and zero vendor lock-in.</span>
+                <span><strong>Transparent Delivery:</strong> Sprint demos on live staging, clean Git history, and 100% IP ownership.</span>
               </li>
             </ul>
-            <div style={{ marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid rgba(255,255,255,0.14)', display: 'flex', gap: '0.75rem' }}>
+            <div style={{ marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid rgba(255,255,255,0.14)', display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
               <Link to="/portfolio" className="btn btn-primary btn-sm">View Portfolio</Link>
               <Link to="/contact" className="btn btn-outline-light btn-sm">Schedule Discovery</Link>
             </div>
@@ -88,20 +117,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Company Introduction */}
+      {/* About / Why Choose SERNITE */}
       <section className="section">
         <div className="container grid grid-2" style={{ alignItems: 'center', gap: '3rem' }}>
           <div>
             <div className="eyebrow">Who We Are</div>
             <h2 className="section-title">A Full-Lifecycle Technology Partner Built for Long-Term Velocity</h2>
             <p style={{ marginBottom: '1rem' }}>
-              Sernite partners with funded startups, growing mid-market companies, and enterprise leaders to architect, build, and modernize mission-critical software. Rather than delivering disconnected prototypes, we build maintainable systems backed by clean APIs, resilient databases, and intuitive interfaces.
+              SERNITE partners with startups, mid-market organizations, and enterprises to architect, build, and modernize mission-critical software. Rather than delivering disconnected prototypes, we build maintainable systems backed by clean APIs, resilient databases, and accessible interfaces.
             </p>
-            <p style={{ marginBottom: '1.5rem', color: '#475569' }}>
-              Whether you need a customer-facing web platform, an offline-capable mobile app, a zero-downtime cloud migration, or a custom ERP replacing manual spreadsheets, our cross-functional squads deliver measurable business outcomes.
+            <p style={{ marginBottom: '1.5rem', color: 'var(--slate-600)' }}>
+              Whether you need a customer-facing web platform, an offline-capable mobile app, a cloud migration, or a custom ERP replacing manual spreadsheets, our cross-functional squads deliver dependable business outcomes.
             </p>
             <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-              <Link to="/about" className="btn btn-navy">More About Sernite</Link>
+              <Link to="/about" className="btn btn-navy">More About SERNITE</Link>
               <Link to="/team" className="btn btn-outline">Meet Our Team</Link>
             </div>
           </div>
@@ -109,22 +138,22 @@ export default function HomePage() {
           <div className="grid grid-2">
             <div className="card">
               <div className="card-icon"><ShieldCheck size={22} /></div>
-              <h3 className="card-title">Enterprise Security</h3>
-              <p className="card-text" style={{ marginBottom: 0 }}>Hardened authentication, server-side validation, and clean audit logging built into every release.</p>
+              <h3 className="card-title">Engineering Quality</h3>
+              <p className="card-text" style={{ marginBottom: 0 }}>Hardened authentication, server-side validation, automated tests, and clean code reviews.</p>
             </div>
             <div className="card">
               <div className="card-icon"><Zap size={22} /></div>
-              <h3 className="card-title">Rapid Execution</h3>
-              <p className="card-text" style={{ marginBottom: 0 }}>Reusable design tokens and modular engineering accelerators that cut time-to-market.</p>
+              <h3 className="card-title">Scalable Practices</h3>
+              <p className="card-text" style={{ marginBottom: 0 }}>Reusable design tokens, indexed databases, and modular architectures built to grow.</p>
             </div>
             <div className="card">
               <div className="card-icon"><Users size={22} /></div>
-              <h3 className="card-title">Senior Squads</h3>
-              <p className="card-text" style={{ marginBottom: 0 }}>Direct collaboration with principal architects, product designers, and full-stack engineers.</p>
+              <h3 className="card-title">Transparent Communication</h3>
+              <p className="card-text" style={{ marginBottom: 0 }}>Direct collaboration with senior architects, product designers, and delivery leads.</p>
             </div>
             <div className="card">
               <div className="card-icon"><Award size={22} /></div>
-              <h3 className="card-title">100% IP Ownership</h3>
+              <h3 className="card-title">Maintainability & IP</h3>
               <p className="card-text" style={{ marginBottom: 0 }}>Clean, documented repositories and infrastructure scripts transferred fully to your team.</p>
             </div>
           </div>
@@ -148,7 +177,7 @@ export default function HomePage() {
                 <h3 className="card-title">{svc.title}</h3>
                 <p className="card-text">{svc.tagline}</p>
                 <span className="card-link">
-                  Explore Service <ArrowRight size={15} />
+                  Learn More <ArrowRight size={15} />
                 </span>
               </Link>
             ))}
@@ -161,35 +190,62 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Technology Expertise */}
+      {/* Categorized Technology Stack */}
       <section className="section">
         <div className="container">
           <div className="section-header centered">
-            <div className="eyebrow">Technology Expertise</div>
-            <h2 className="section-title">Modern Stack, Proven in Production</h2>
+            <div className="eyebrow">Technology Stack</div>
+            <h2 className="section-title">Modern Stack, Organized by Layer</h2>
             <p className="section-subtitle">
-              We standardize on battle-tested open-source frameworks and cloud platforms that scale cleanly and are easy for internal teams to adopt.
+              Battle-tested open-source frameworks and cloud tooling selected for long-term reliability and team maintainability.
             </p>
           </div>
-          <div className="pill-list" style={{ justifyContent: 'center', gap: '0.65rem' }}>
-            {TECH_STACK.map((tech) => (
-              <span key={tech} className="tech-pill" style={{ padding: '0.55rem 1.05rem', fontSize: '0.9rem' }}>
-                {tech}
-              </span>
+          <div className="grid grid-4">
+            {TECH_CATEGORIES.map((cat) => (
+              <div className="card" key={cat.title}>
+                <h3 className="card-title" style={{ fontSize: '1.05rem', marginBottom: '0.85rem' }}>{cat.title}</h3>
+                <div className="pill-list">
+                  {cat.items.map((tech) => (
+                    <span key={tech} className="tech-pill">{tech}</span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7-Stage Development Process */}
+      <section className="section section-alt">
+        <div className="container">
+          <div className="section-header centered">
+            <div className="eyebrow">Development Process</div>
+            <h2 className="section-title">How We Deliver Predictable Software</h2>
+            <p className="section-subtitle">
+              A clear seven-stage engineering lifecycle from initial discovery through post-launch maintenance.
+            </p>
+          </div>
+          <div className="process-grid">
+            {DEV_PROCESS.map((p) => (
+              <div className="workflow-step" key={p.num}>
+                <div className="step-num">{p.num}</div>
+                <h3 className="card-title" style={{ fontSize: '1.02rem' }}>{p.stage}</h3>
+                <p style={{ fontSize: '0.86rem', color: 'var(--slate-600)' }}>{p.desc}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Featured Projects */}
-      <section className="section section-alt">
+      <section className="section">
         <div className="container">
           <div className="section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', maxWidth: 'none', flexWrap: 'wrap', gap: '1rem' }}>
             <div>
               <div className="eyebrow">Featured Work</div>
-              <h2 className="section-title" style={{ marginBottom: 0 }}>Recent Client Platforms & Case Studies</h2>
+              <h2 className="section-title" style={{ marginBottom: 0 }}>Projects & Case Studies</h2>
             </div>
-            <div style={{ display: 'flex', gap: '0.65rem' }}>
+            <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
               <Link to="/portfolio" className="btn btn-outline btn-sm">Our Portfolio</Link>
               <Link to="/case-studies" className="btn btn-navy btn-sm">All Case Studies</Link>
             </div>
@@ -221,7 +277,7 @@ export default function HomePage() {
       </section>
 
       {/* Industries Served */}
-      <section className="section">
+      <section className="section section-alt">
         <div className="container">
           <div className="section-header centered">
             <div className="eyebrow">Industries We Serve</div>
@@ -288,7 +344,7 @@ export default function HomePage() {
             <div className="section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', maxWidth: 'none', flexWrap: 'wrap', gap: '1rem' }}>
               <div>
                 <div className="eyebrow">Insights & Engineering Blog</div>
-                <h2 className="section-title" style={{ marginBottom: 0 }}>Latest Articles from Sernite</h2>
+                <h2 className="section-title" style={{ marginBottom: 0 }}>Latest Articles from SERNITE</h2>
               </div>
               <Link to="/blog" className="btn btn-outline btn-sm">View All Articles</Link>
             </div>
@@ -300,7 +356,7 @@ export default function HomePage() {
                   </span>
                   <h3 className="card-title">{post.title}</h3>
                   <p className="card-text">{post.summary}</p>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', color: '#64748b', marginTop: 'auto', paddingTop: '0.75rem', borderTop: '1px solid #f1f5f9' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', color: 'var(--slate-500)', marginTop: 'auto', paddingTop: '0.75rem', borderTop: '1px solid var(--slate-100)' }}>
                     <span>{post.author}</span>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
                       <Calendar size={13} /> {new Date(post.publishedAt).toLocaleDateString()}
@@ -324,7 +380,7 @@ export default function HomePage() {
               </p>
             </div>
             <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-              <Link to="/request-quote" className="btn btn-primary">Request a Quote</Link>
+              <Link to="/request-quote" className="btn btn-primary">Discuss Your Project</Link>
               <Link to="/contact" className="btn btn-outline-light">Contact Us</Link>
             </div>
           </div>

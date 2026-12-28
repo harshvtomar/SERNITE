@@ -9,10 +9,19 @@ const { escapeRegex } = require('../utils/sanitize');
 
 const router = express.Router();
 
+const checkHoneypot = (req, res, next) => {
+  if (req.body && req.body._hp) {
+    return res.status(200).json({ success: true, message: 'Thank you. Your submission has been received.' });
+  }
+  next();
+};
+
+
 // POST /api/inquiries - Public Request a Quote submission
 router.post(
   '/',
   inquiryLimiter,
+  checkHoneypot,
   optionalUser,
   [
     body('name').trim().isLength({ min: 2, max: 120 }).withMessage('Full name is required.'),

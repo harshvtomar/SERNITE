@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Search, Mail, FileText, Trash2, CheckCircle2, AlertCircle, Save } from 'lucide-react';
+import { ArrowLeft, Search, Mail, FileText, Trash2, CheckCircle2, AlertCircle, Save, Download } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import { api } from '../services/api';
 
@@ -83,6 +83,35 @@ export default function ManageInquiriesPage() {
     }
   };
 
+
+  const exportCsv = () => {
+    const rows = viewType === 'inquiries' ? inquiries : contacts;
+    if (!rows.length) return;
+    const headers =
+      viewType === 'inquiries'
+        ? ['Name', 'Email', 'Phone', 'Company', 'Service', 'Industry', 'Budget', 'Timeline', 'Status', 'CreatedAt']
+        : ['Name', 'Email', 'Phone', 'Company', 'Subject', 'Status', 'CreatedAt'];
+    const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const lines = [
+      headers.join(','),
+      ...rows.map((r) =>
+        (viewType === 'inquiries'
+          ? [r.name, r.email, r.phone, r.company, r.serviceInterest, r.industry, r.budgetRange, r.timeline, r.status, r.createdAt]
+          : [r.name, r.email, r.phone, r.company, r.subject, r.status, r.createdAt]
+        )
+          .map(esc)
+          .join(',')
+      ),
+    ];
+    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `sernite-${viewType}-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   const activeList = viewType === 'inquiries' ? inquiries : contacts;
   const availableStatuses = viewType === 'inquiries' ? INQUIRY_STATUSES : CONTACT_STATUSES;
 
@@ -97,9 +126,14 @@ export default function ManageInquiriesPage() {
           { label: 'Manage Contact Inquiries' },
         ]}
         actions={
-          <Link to="/admin" className="btn btn-outline-light btn-sm">
-            <ArrowLeft size={15} /> Back to Admin Dashboard
-          </Link>
+          <>
+            <button type="button" className="btn btn-primary btn-sm" onClick={exportCsv} disabled={activeList.length === 0}>
+              <Download size={15} /> Export CSV
+            </button>
+            <Link to="/admin" className="btn btn-outline-light btn-sm">
+              <ArrowLeft size={15} /> Back to Admin Dashboard
+            </Link>
+          </>
         }
       />
 

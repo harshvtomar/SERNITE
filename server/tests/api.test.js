@@ -190,6 +190,15 @@ async function runTests() {
     assert.strictEqual(await gUser.comparePassword('anything'), false);
     passed++;
 
+
+    // 17. Honeypot spam protection silently accepts bot submissions without DB write
+    const botContact = await request(server, 'POST', '/api/contacts', { _hp: 'spam-bot-value' });
+    assert.strictEqual(botContact.status, 200);
+    assert.strictEqual(botContact.body.success, true);
+    const botInquiry = await request(server, 'POST', '/api/inquiries', { _hp: 'spam-bot-value' });
+    assert.strictEqual(botInquiry.status, 200);
+    passed++;
+
     console.log(`All ${passed} backend API & schema test suites passed!`);
   } finally {
     server.close();

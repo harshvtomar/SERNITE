@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/login
+Disallow: /admin/inquiries
+Disallow: /dashboard
+
+Sitemap: https://sernite-sooty.vercel.app/sitemap.xml
