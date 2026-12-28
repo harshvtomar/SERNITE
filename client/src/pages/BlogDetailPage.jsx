@@ -46,6 +46,22 @@ export default function BlogDetailPage() {
     );
   }
 
+
+  const renderInline = (text) =>
+    text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((part, i) => {
+      if (part.startsWith('**') && part.endsWith('**')) {
+        return <strong key={i}>{part.slice(2, -2)}</strong>;
+      }
+      if (part.startsWith('`') && part.endsWith('`')) {
+        return (
+          <code key={i} style={{ background: 'var(--slate-100)', padding: '0.1rem 0.35rem', borderRadius: '4px', fontSize: '0.9em' }}>
+            {part.slice(1, -1)}
+          </code>
+        );
+      }
+      return part;
+    });
+
   const blocks = (blog.content || '').split('\n\n');
 
   return (
@@ -79,7 +95,17 @@ export default function BlogDetailPage() {
               if (block.startsWith('### ')) {
                 return <h3 key={idx} style={{ fontSize: '1.35rem', marginTop: '0.85rem' }}>{block.replace('### ', '')}</h3>;
               }
-              return <p key={idx} style={{ whiteSpace: 'pre-line' }}>{block}</p>;
+              const lines = block.split('\n');
+              if (lines.every((l) => l.trim().startsWith('- '))) {
+                return (
+                  <ul key={idx} style={{ paddingLeft: '1.4rem', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+                    {lines.map((l, li) => (
+                      <li key={li}>{renderInline(l.trim().slice(2))}</li>
+                    ))}
+                  </ul>
+                );
+              }
+              return <p key={idx} style={{ whiteSpace: 'pre-line' }}>{renderInline(block)}</p>;
             })}
           </article>
 

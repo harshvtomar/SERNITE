@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { CheckCircle2, AlertCircle, ShieldCheck, Send } from 'lucide-react';
+import { CheckCircle2, AlertCircle, ShieldCheck, Send, Calculator } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import { SERVICES } from '../data/servicesData';
 import { INDUSTRIES } from '../data/companyData';
@@ -23,6 +23,57 @@ export default function RequestQuotePage() {
     projectDescription: '',
     requirements: '',
   });
+  const [est, setEst] = useState({
+    tier: 'Standard',
+    addons: { auth: true, cloud: false, ai: false, mobile: false },
+  });
+
+  const computeEstimate = () => {
+    const baseWeeks = est.tier === 'MVP' ? 6 : est.tier === 'Standard' ? 12 : 18;
+    const baseCost = est.tier === 'MVP' ? 12000 : est.tier === 'Standard' ? 28000 : 60000;
+    const extraWeeks =
+      (est.addons.auth ? 1 : 0) +
+      (est.addons.cloud ? 2 : 0) +
+      (est.addons.ai ? 3 : 0) +
+      (est.addons.mobile ? 4 : 0);
+    const extraCost =
+      (est.addons.auth ? 2500 : 0) +
+      (est.addons.cloud ? 4500 : 0) +
+      (est.addons.ai ? 8000 : 0) +
+      (est.addons.mobile ? 12000 : 0);
+    const totalWeeks = baseWeeks + extraWeeks;
+    const low = Math.round((baseCost + extraCost) * 0.9);
+    const high = Math.round((baseCost + extraCost) * 1.15);
+    const budgetBucket =
+      high <= 10000 ? 'Under $10,000'
+      : high <= 25000 ? '$10,000 – $25,000'
+      : high <= 50000 ? '$25,000 – $50,000'
+      : high <= 100000 ? '$50,000 – $100,000'
+      : '$100,000+';
+    const timelineBucket =
+      totalWeeks <= 4 ? 'Urgent (< 1 Month)'
+      : totalWeeks <= 12 ? '1 – 3 Months'
+      : totalWeeks <= 24 ? '3 – 6 Months'
+      : '6+ Months';
+    return { totalWeeks, low, high, budgetBucket, timelineBucket };
+  };
+
+  const estimate = computeEstimate();
+
+  const applyEstimateToForm = () => {
+    const selectedAddons = Object.entries(est.addons)
+      .filter(([, v]) => v)
+      .map(([k]) => ({ auth: 'JWT/OAuth RBAC', cloud: 'Cloud CI/CD & Scaling', ai: 'AI/ML Integration', mobile: 'Mobile Companion App' }[k]));
+    setForm((prev) => ({
+      ...prev,
+      budgetRange: estimate.budgetBucket,
+      timeline: estimate.timelineBucket,
+      requirements: prev.requirements
+        ? prev.requirements
+        : `Estimated tier: ${est.tier} (~${estimate.totalWeeks} weeks). Modules: ${selectedAddons.join(', ') || 'Core Platform'}.`,
+    }));
+  };
+
   const [status, setStatus] = useState({ loading: false, success: '', error: '' });
 
   useEffect(() => {
@@ -190,6 +241,53 @@ export default function RequestQuotePage() {
           </div>
 
           <aside style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+            <div className="card">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
+                <Calculator size={19} color="#0d9488" />
+                <h3 className="card-title" style={{ marginBottom: 0 }}>Project Scope Estimator</h3>
+              </div>
+              <p style={{ fontSize: '0.84rem', color: 'var(--slate-600)', marginBottom: '0.85rem' }}>
+                Get an instant ballpark timeline & budget range and pre-fill your quote form.
+              </p>
+              <div className="form-group" style={{ marginBottom: '0.75rem' }}>
+                <label className="form-label" htmlFor="est-tier">Complexity Tier</label>
+                <select id="est-tier" className="form-select" value={est.tier} onChange={(e) => setEst({ ...est, tier: e.target.value })}>
+                  <option value="MVP">MVP / Focused Launch</option>
+                  <option value="Standard">Standard Business Platform</option>
+                  <option value="Enterprise">Enterprise Multi-Module System</option>
+                </select>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', fontSize: '0.86rem', marginBottom: '1rem' }}>
+                {[
+                  ['auth', 'Auth, RBAC & Admin Portal'],
+                  ['cloud', 'Cloud DevOps & CI/CD'],
+                  ['ai', 'AI / ML & Automation'],
+                  ['mobile', 'iOS / Android Companion'],
+                ].map(([key, label]) => (
+                  <label key={key} style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', cursor: 'pointer' }}>
+                    <input
+                      type="checkbox"
+                      checked={est.addons[key]}
+                      onChange={(e) => setEst({ ...est, addons: { ...est.addons, [key]: e.target.checked } })}
+                    />
+                    <span>{label}</span>
+                  </label>
+                ))}
+              </div>
+              <div style={{ background: 'var(--slate-50)', border: '1px solid var(--slate-200)', borderRadius: '8px', padding: '0.85rem', marginBottom: '0.85rem' }}>
+                <div style={{ fontSize: '0.78rem', color: 'var(--slate-500)', fontWeight: 600 }}>ESTIMATED RANGE</div>
+                <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--navy-900)' }}>
+                  ${estimate.low.toLocaleString()} – ${estimate.high.toLocaleString()}
+                </div>
+                <div style={{ fontSize: '0.82rem', color: '#0d9488', fontWeight: 600 }}>
+                  ~{estimate.totalWeeks} weeks ({estimate.timelineBucket})
+                </div>
+              </div>
+              <button type="button" className="btn btn-navy btn-sm" style={{ width: '100%' }} onClick={applyEstimateToForm}>
+                Apply Estimate to Form
+              </button>
+            </div>
+
             <div className="card" style={{ background: '#f0fafa', borderColor: '#99f6e4' }}>
               <div className="card-icon"><ShieldCheck size={22} /></div>
               <h3 className="card-title">Privacy & Confidentiality</h3>

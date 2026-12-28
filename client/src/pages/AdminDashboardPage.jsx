@@ -26,6 +26,7 @@ export default function AdminDashboardPage() {
   const [notice, setNotice] = useState({ type: '', text: '' });
 
   // Inline create/edit form states
+  const [blogPreview, setBlogPreview] = useState(false);
   const [blogForm, setBlogForm] = useState({ id: null, title: '', category: 'Web Engineering', author: admin?.name || 'Sernite Team', summary: '', content: '', readTime: '5 min read' });
   const [projForm, setProjForm] = useState({ id: null, title: '', category: 'Web Development', client: '', industry: '', summary: '', technologies: '', challenge: '', solution: '', isCaseStudy: false, featured: false });
   const [testForm, setTestForm] = useState({ id: null, clientName: '', role: '', company: '', serviceUsed: 'Web Development Services', rating: 5, quote: '' });
@@ -294,6 +295,37 @@ export default function AdminDashboardPage() {
                     </div>
                   </div>
 
+
+                  {/* Platform Activity & Content Overview Chart */}
+                  <div className="card" style={{ marginBottom: '2rem' }}>
+                    <h3 style={{ marginBottom: '1rem', fontSize: '1.1rem' }}>Platform Activity & Content Overview</h3>
+                    {(() => {
+                      const bars = [
+                        { label: 'Users', value: stats.totalUsers || 0, color: '#0f243e' },
+                        { label: 'Quotes', value: stats.totalInquiries || 0, color: '#0d9488' },
+                        { label: 'Contacts', value: stats.totalContacts || 0, color: '#14b8a6' },
+                        { label: 'Blogs', value: stats.totalBlogs || 0, color: '#1e426d' },
+                        { label: 'Projects', value: stats.totalProjects || 0, color: '#0284c7' },
+                        { label: 'Testimonials', value: stats.totalTestimonials || 0, color: '#059669' },
+                        { label: 'Open Jobs', value: stats.openJobs || 0, color: '#6366f1' },
+                      ];
+                      const maxVal = Math.max(1, ...bars.map((b) => b.value));
+                      return (
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+                          {bars.map((b) => (
+                            <div key={b.label} style={{ display: 'grid', gridTemplateColumns: '105px 1fr 42px', alignItems: 'center', gap: '0.75rem', fontSize: '0.86rem' }}>
+                              <span style={{ fontWeight: 600, color: 'var(--slate-600)' }}>{b.label}</span>
+                              <div style={{ background: 'var(--slate-100)', borderRadius: '999px', height: '12px', overflow: 'hidden' }}>
+                                <div style={{ width: `${Math.max(4, Math.round((b.value / maxVal) * 100))}%`, height: '100%', background: b.color, borderRadius: '999px', transition: 'width 0.3s ease' }} />
+                              </div>
+                              <strong style={{ textAlign: 'right', color: 'var(--navy-900)' }}>{b.value}</strong>
+                            </div>
+                          ))}
+                        </div>
+                      );
+                    })()}
+                  </div>
+
                   <div className="grid grid-2" style={{ gap: '2rem' }}>
                     <div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem' }}>
@@ -362,8 +394,19 @@ export default function AdminDashboardPage() {
                       <textarea className="form-textarea" style={{ minHeight: '75px' }} value={blogForm.summary} onChange={(e) => setBlogForm({ ...blogForm, summary: e.target.value })} required />
                     </div>
                     <div className="form-group">
-                      <label className="form-label">Body Content *</label>
-                      <textarea className="form-textarea" value={blogForm.content} onChange={(e) => setBlogForm({ ...blogForm, content: e.target.value })} required />
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <label className="form-label" htmlFor="blog-body">Body Content (Markdown) *</label>
+                        <button type="button" className="btn btn-outline btn-sm" style={{ padding: '0.2rem 0.55rem', fontSize: '0.75rem' }} onClick={() => setBlogPreview((p) => !p)}>
+                          {blogPreview ? 'Write' : 'Preview'}
+                        </button>
+                      </div>
+                      {blogPreview ? (
+                        <div style={{ minHeight: '120px', padding: '0.75rem', border: '1px solid var(--slate-300)', borderRadius: '6px', background: 'var(--slate-50)', fontSize: '0.88rem', whiteSpace: 'pre-line' }}>
+                          {blogForm.content || 'Nothing to preview yet...'}
+                        </div>
+                      ) : (
+                        <textarea id="blog-body" className="form-textarea" value={blogForm.content} onChange={(e) => setBlogForm({ ...blogForm, content: e.target.value })} placeholder="Use ### for headings and - for bullets..." required />
+                      )}
                     </div>
                     <div style={{ display: 'flex', gap: '0.5rem' }}>
                       <button type="submit" className="btn btn-primary btn-sm" style={{ flex: 1 }}>
