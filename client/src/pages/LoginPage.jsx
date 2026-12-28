@@ -3,9 +3,10 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { LogIn, AlertCircle, Shield } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import { useAuth } from '../context/AuthContext';
+import GoogleAuthButton from '../components/GoogleAuthButton';
 
 export default function LoginPage() {
-  const { loginUser } = useAuth();
+  const { loginUser, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const redirectTo = location.state?.from || '/dashboard';
@@ -65,6 +66,20 @@ export default function LoginPage() {
                 {status.loading ? 'Signing In...' : 'Sign In'}
               </button>
             </form>
+
+            <GoogleAuthButton
+              text="signin_with"
+              onCredential={async (credential) => {
+                setStatus({ loading: true, error: '' });
+                try {
+                  await loginWithGoogle(credential);
+                  navigate(redirectTo, { replace: true });
+                } catch (err) {
+                  setStatus({ loading: false, error: err.message || 'Google sign-in failed.' });
+                }
+              }}
+              onError={(msg) => setStatus({ loading: false, error: msg })}
+            />
 
             <div style={{ marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '0.65rem', fontSize: '0.9rem', textAlign: 'center' }}>
               <span>

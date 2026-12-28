@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: sernite-api
+    name: SERNITE
     env: node
     rootDir: server
     buildCommand: npm install

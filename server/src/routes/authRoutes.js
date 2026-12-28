@@ -1,5 +1,6 @@
 const express = require('express');
 const { body } = require('express-validator');
+const { OAuth2Client } = require('google-auth-library');
 const User = require('../models/User');
 const Contact = require('../models/Contact');
 const Inquiry = require('../models/Inquiry');
@@ -99,6 +100,91 @@ router.post(
           email: user.email,
           phone: user.phone,
           company: user.company,
+          role: user.role,
+          lastLogin: user.lastLogin,
+          createdAt: user.createdAt,
+        },
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+
+// POST /api/auth/google - Authenticate or register using Google Identity Services ID token
+router.post(
+  '/google',
+  authLimiter,
+  [body('credential').isString().notEmpty().withMessage('Google credential token is required.')],
+  handleValidation,
+  async (req, res, next) => {
+    try {
+      const clientId = process.env.GOOGLE_CLIENT_ID;
+      if (!clientId) {
+        return res.status(503).json({
+          success: false,
+          message: 'Google Sign-In is not configured on the server yet.',
+        });
+      }
+
+      const client = new OAuth2Client(clientId);
+      let payload;
+      try {
+        const ticket = await client.verifyIdToken({
+          idToken: req.body.credential,
+          audience: clientId,
+        });
+        payload = ticket.getPayload();
+      } catch (_verifyErr) {
+        return res.status(401).json({
+          success: false,
+          message: 'Invalid or expired Google sign-in token.',
+        });
+      }
+
+      if (!payload || !payload.email || !payload.email_verified) {
+        return res.status(401).json({
+          success: false,
+          message: 'Google account email must be verified.',
+        });
+      }
+
+      const email = payload.email.toLowerCase();
+      let user = await User.findOne({ $or: [{ googleId: payload.sub }, { email }] });
+
+      if (user) {
+        if (!user.isActive) {
+          return res.status(403).json({ success: false, message: 'This account has been deactivated.' });
+        }
+        if (!user.googleId) user.googleId = payload.sub;
+        if (!user.avatar && payload.picture) user.avatar = payload.picture;
+        user.lastLogin = new Date();
+        await user.save({ validateBeforeSave: false });
+      } else {
+        user = await User.create({
+          name: payload.name || email.split('@')[0],
+          email,
+          authProvider: 'google',
+          googleId: payload.sub,
+          avatar: payload.picture || '',
+          lastLogin: new Date(),
+        });
+      }
+
+      const token = signToken({ id: user._id, role: user.role, accountType: 'user' });
+      res.json({
+        success: true,
+        message: 'Signed in with Google successfully.',
+        token,
+        user: {
+          id: user._id,
+          name: user.name,
+          email: user.email,
+          phone: user.phone,
+          company: user.company,
+          avatar: user.avatar,
+          authProvider: user.authProvider,
           role: user.role,
           lastLogin: user.lastLogin,
           createdAt: user.createdAt,

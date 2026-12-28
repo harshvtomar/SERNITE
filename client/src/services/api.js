@@ -50,6 +50,7 @@ export const api = {
   // User Auth
   register: (payload) => apiRequest('/auth/register', { method: 'POST', body: payload }),
   login: (payload) => apiRequest('/auth/login', { method: 'POST', body: payload }),
+  googleLogin: (credential) => apiRequest('/auth/google', { method: 'POST', body: { credential } }),
   getProfile: () => apiRequest('/auth/me', { tokenType: 'user' }),
   updateProfile: (payload) => apiRequest('/auth/profile', { method: 'PUT', body: payload, tokenType: 'user' }),
   getUserDashboard: () => apiRequest('/auth/dashboard', { tokenType: 'user' }),

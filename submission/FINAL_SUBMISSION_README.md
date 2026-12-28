@@ -1,4 +1,4 @@
-# Sernite Technology Services — Final HR Project Submission
+# SERNITE — Final HR Project Submission
 
 **Client:** Sernite (Technology Services)  
 **Assigned By:** Growth Tech India (HR Department)  

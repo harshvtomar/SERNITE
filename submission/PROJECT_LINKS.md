@@ -2,7 +2,7 @@
 
 | Resource | URL | Status |
 |---|---|---|
-| **GitHub Repository** | `[PENDING: Sign in to GitHub and push sernite-website/]` | Pending Account Sign-In |
+| **GitHub Repository** | https://github.com/harshvtomar/SERNITE | Published & Verified (Private, branch: main) |
 | **Live Frontend Website (Vercel)** | `[PENDING: Deploy client/ to Vercel]` | Pending Deployment |
 | **Live Backend API (Render)** | `[PENDING: Deploy server/ to Render]` | Pending Deployment |
 | **Backend Health Check** | `[PENDING: https://<backend>/api/health]` | Pending Deployment |

@@ -47,6 +47,13 @@ export function AuthProvider({ children }) {
     return res;
   };
 
+  const loginWithGoogle = async (credential) => {
+    const res = await api.googleLogin(credential);
+    localStorage.setItem('sernite_user_token', res.token);
+    setUser(res.user);
+    return res;
+  };
+
   const registerUser = async (payload) => {
     const res = await api.register(payload);
     localStorage.setItem('sernite_user_token', res.token);
@@ -79,6 +86,7 @@ export function AuthProvider({ children }) {
         loading,
         setUser,
         loginUser,
+        loginWithGoogle,
         registerUser,
         logoutUser,
         loginAdmin,

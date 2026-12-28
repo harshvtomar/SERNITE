@@ -19,7 +19,7 @@ git init
 git add .
 git commit -m "feat: complete 30-page Sernite MERN full-stack website"
 git branch -M main
-git remote add origin https://github.com/<your-username>/sernite-technology-services.git
+git remote add origin https://github.com/<your-username>/SERNITE.git
 git push -u origin main
 ```
 

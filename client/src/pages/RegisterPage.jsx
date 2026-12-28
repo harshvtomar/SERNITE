@@ -3,9 +3,10 @@ import { Link, useNavigate } from 'react-router-dom';
 import { UserPlus, CheckCircle2, AlertCircle, ShieldCheck } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import { useAuth } from '../context/AuthContext';
+import GoogleAuthButton from '../components/GoogleAuthButton';
 
 export default function RegisterPage() {
-  const { registerUser } = useAuth();
+  const { registerUser, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState({
     name: '',
@@ -132,6 +133,21 @@ export default function RegisterPage() {
                 {status.loading ? 'Creating Account...' : 'Create Account'}
               </button>
             </form>
+
+            <GoogleAuthButton
+              text="signup_with"
+              onCredential={async (credential) => {
+                setStatus({ loading: true, success: '', error: '' });
+                try {
+                  await loginWithGoogle(credential);
+                  setStatus({ loading: false, success: 'Signed in with Google! Redirecting...', error: '' });
+                  setTimeout(() => navigate('/dashboard'), 600);
+                } catch (err) {
+                  setStatus({ loading: false, success: '', error: err.message || 'Google sign-up failed.' });
+                }
+              }}
+              onError={(msg) => setStatus({ loading: false, success: '', error: msg })}
+            />
 
             <p style={{ textAlign: 'center', marginTop: '1.25rem', fontSize: '0.9rem', color: '#475569' }}>
               Already have an account?{' '}

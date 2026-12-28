@@ -20,6 +20,7 @@ Authorization: Bearer <jwt_token>
 |---|---|---|---|
 | `POST` | `/api/auth/register` | Public | Register a new user (`name`, `email`, `password`, optional `phone`, `company`). Hashes password with bcryptjs (12 rounds) and returns JWT (`201 Created`). |
 | `POST` | `/api/auth/login` | Public | Authenticate user with `email` and `password`. Returns signed JWT (`200 OK` or `401 Unauthorized`). |
+| `POST` | `/api/auth/google` | Public | Verify Google Identity Services ID token (`credential`), find or create User, and return signed Sernite JWT (`200 OK`). |
 | `GET` | `/api/auth/me` | User JWT | Returns authenticated user profile (`200 OK`). |
 | `PUT` | `/api/auth/profile` | User JWT | Updates `name`, `phone`, and `company` for the logged-in user (`200 OK`). |
 | `GET` | `/api/auth/dashboard` | User JWT | Returns user profile plus their submitted quote inquiries, contact messages, and career applications (`200 OK`). |

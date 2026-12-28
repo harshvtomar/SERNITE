@@ -1,4 +1,4 @@
-# Sernite Technology Services — 30-Page Full-Stack MERN Website
+# SERNITE — 30-Page Full-Stack MERN Technology Services Website
 
 A production-style, responsive **30-page technology services website** built for **Sernite** using the **MERN stack** (MongoDB, Express.js, React.js, Node.js), featuring genuine JWT authentication, bcrypt password hashing, role-based access control (RBAC), full CRUD admin management, and MongoDB persistence across all 8 required collections.
 

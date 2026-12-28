@@ -173,6 +173,23 @@ async function runTests() {
     }
     passed++;
 
+
+    // 15. Google OAuth endpoint validation & config check
+    const badGoogle = await request(server, 'POST', '/api/auth/google', {});
+    assert.strictEqual(badGoogle.status, 400);
+    const prevGoogleId = process.env.GOOGLE_CLIENT_ID;
+    delete process.env.GOOGLE_CLIENT_ID;
+    const unconfGoogle = await request(server, 'POST', '/api/auth/google', { credential: 'fake-token' });
+    assert.strictEqual(unconfGoogle.status, 503);
+    if (prevGoogleId !== undefined) process.env.GOOGLE_CLIENT_ID = prevGoogleId;
+    passed++;
+
+    // 16. User model validates Google OAuth user without password
+    const gUser = new User({ name: 'Google User', email: 'guser@example.com', authProvider: 'google', googleId: 'sub_12345' });
+    await gUser.validate();
+    assert.strictEqual(await gUser.comparePassword('anything'), false);
+    passed++;
+
     console.log(`All ${passed} backend API & schema test suites passed!`);
   } finally {
     server.close();
