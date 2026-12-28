@@ -73,7 +73,7 @@ export default function AdminLoginPage() {
             </form>
 
             <p style={{ textAlign: 'center', marginTop: '1.25rem', fontSize: '0.86rem', color: '#64748b' }}>
-              Standard client account? <Link to="/login" style={{ color: '#0d9488', fontWeight: 600 }}>User Sign In</Link>
+              Standard client account? <Link to="/login" style={{ color: '#0f766e', fontWeight: 600 }}>User Sign In</Link>
             </p>
           </div>
         </div>

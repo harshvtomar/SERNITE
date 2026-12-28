@@ -39,7 +39,7 @@ export default function TeamPage() {
                   </div>
                   <div>
                     <h3 className="card-title" style={{ marginBottom: '0.15rem' }}>{practice.name}</h3>
-                    <div style={{ fontSize: '0.84rem', color: '#0d9488', fontWeight: 600 }}>{practice.role}</div>
+                    <div style={{ fontSize: '0.84rem', color: '#0f766e', fontWeight: 600 }}>{practice.role}</div>
                   </div>
                 </div>
                 <p className="card-text">{practice.bio}</p>

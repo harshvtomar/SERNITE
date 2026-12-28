@@ -83,7 +83,7 @@ export default function LoginPage() {
 
             <div style={{ marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '0.65rem', fontSize: '0.9rem', textAlign: 'center' }}>
               <span>
-                New to Sernite? <Link to="/register" style={{ color: '#0d9488', fontWeight: 600 }}>Create an account</Link>
+                New to Sernite? <Link to="/register" style={{ color: '#0f766e', fontWeight: 600 }}>Create an account</Link>
               </span>
               <span style={{ fontSize: '0.84rem', color: '#64748b' }}>
                 Administrator?{' '}

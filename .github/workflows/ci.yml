@@ -1,0 +1,121 @@
+name: SERNITE CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Frontend Unit Tests & Production Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: client/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Run frontend unit & component tests
+        run: npm test
+
+      - name: Run frontend production build
+        run: npm run build
+
+      - name: Upload built frontend dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: client-dist
+          path: client/dist
+          retention-days: 7
+
+  backend:
+    name: Backend Syntax, Security & API Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: server/package-lock.json
+
+      - name: Install backend dependencies
+        run: npm ci
+
+      - name: Check backend JavaScript syntax
+        run: |
+          find src scripts tests -name '*.js' -print0 | xargs -0 -n1 node --check
+
+      - name: Run backend API, security & env validation tests (isolated)
+        env:
+          NODE_ENV: test
+        run: npm test
+
+  e2e-and-a11y:
+    name: Playwright E2E, Responsive & Accessibility QA
+    runs-on: ubuntu-latest
+    needs: [frontend]
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: client/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Build production bundle for local E2E server
+        run: npm run build
+
+      - name: Run Playwright E2E, Responsive (9 viewports) & Axe Accessibility Suite
+        run: npm run test:e2e
+
+      - name: Upload Playwright HTML/JSON reports, screenshots & traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-qa-artifacts
+          path: |
+            client/playwright-report
+            client/test-results
+          retention-days: 14

@@ -291,7 +291,7 @@ export default function RequestQuotePage() {
                 <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--navy-900)' }}>
                   ${estimate.low.toLocaleString()} – ${estimate.high.toLocaleString()}
                 </div>
-                <div style={{ fontSize: '0.82rem', color: '#0d9488', fontWeight: 600 }}>
+                <div style={{ fontSize: '0.82rem', color: '#0f766e', fontWeight: 600 }}>
                   ~{estimate.totalWeeks} weeks ({estimate.timelineBucket})
                 </div>
               </div>

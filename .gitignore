@@ -6,3 +6,6 @@ server/.env
 client/.env
 .DS_Store
 *.log
+client/playwright-report/
+client/test-results/
+server/backups/
